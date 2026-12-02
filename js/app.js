@@ -434,7 +434,9 @@
         window.location.hostname === '127.0.0.1' ||
         window.location.protocol === 'file:';
 
-      dom.grid.style.gridTemplateColumns = '1fr';
+      dom.grid.style.gridTemplateColumns = '';
+      dom.grid.classList.remove('products-grid--one', 'products-grid--two', 'products-grid--three');
+      dom.grid.classList.add('products-grid--empty');
       dom.grid.innerHTML = `
         <div style="text-align: center; padding: 56px 24px; background: var(--white); border-radius: var(--radius-md); border: 1px dashed var(--gold-500); max-width: 680px; margin: 0 auto;">
           <img src="${escapeHtml(getStore().brand.logoEmblem)}" alt="JOSHH" style="height: 56px; margin: 0 auto 14px;" />
@@ -451,8 +453,13 @@
       return;
     }
 
-    dom.grid.style.gridTemplateColumns = items.length <= 3 ? `repeat(${items.length}, minmax(260px, 380px))` : '';
-    dom.grid.style.justifyContent = items.length <= 3 ? 'center' : '';
+    dom.grid.classList.remove('products-grid--empty');
+    // Let CSS responsive breakpoints control columns cleanly (never override mobile media queries inline)
+    dom.grid.style.gridTemplateColumns = '';
+    dom.grid.style.justifyContent = '';
+    dom.grid.classList.toggle('products-grid--two', items.length === 2);
+    dom.grid.classList.toggle('products-grid--one', items.length === 1);
+    dom.grid.classList.toggle('products-grid--three', items.length === 3);
 
     dom.grid.innerHTML = items
       .map((p) => {
