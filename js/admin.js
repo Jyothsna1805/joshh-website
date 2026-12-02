@@ -21,12 +21,15 @@
     orders: 'Customer Orders & Store Backup'
   };
 
-  const SAREE_TYPES = [
-    { value: 'kanchipuram', label: 'Kanchipuram Pure Silk' },
-    { value: 'mysore-silk', label: 'Mysore Crepe Silk' },
-    { value: 'pochampally', label: 'Pochampally Double-Ikat' },
-    { value: 'gadwal', label: 'Gadwal Handloom Zari' },
-    { value: 'kasavu', label: 'Kerala Kasavu Handloom' }
+  const SUBCATEGORY_OPTIONS = [
+    { value: 'traditional', label: 'Women · Sarees — Traditional Sarees' },
+    { value: 'party-wear', label: 'Women · Sarees — Party Wear Sarees' },
+    { value: 'daily-wear', label: 'Women · Sarees — Daily Wear Sarees' },
+    { value: 'shirts', label: 'Men — Shirts & Tops' },
+    { value: 'ethnic', label: 'Men — Ethnic & Festive' },
+    { value: 'casual', label: 'Men — Casual & Everyday' },
+    { value: 'boys', label: 'Kids — Boys Wear' },
+    { value: 'girls', label: 'Kids — Girls Wear' }
   ];
 
   const THEME_PRESETS = [
@@ -159,7 +162,7 @@
                 <img src="${esc(p.image)}" alt="${esc(p.name)}" class="admin-product-row__img" />
                 <div class="admin-product-row__meta">
                   <h4>${esc(p.name)}</h4>
-                  <span>${esc((p.category || '').toUpperCase())} · ${esc(p.collection || '')} · ${(p.views || []).length || 4} Animated Sides</span>
+                  <span>${esc((p.department || 'women').toUpperCase())} · ${esc(p.collection || p.subcategory || '')}${p.weaveType ? ' · ' + esc(p.weaveType) : ''} · ${(p.views || []).length || 4} Animated Sides</span>
                 </div>
                 <div class="inline-price-box">
                   <label>Price (₹)</label>
@@ -190,12 +193,15 @@
     const p = existing
       ? clone(existing)
       : {
-          id: 'jsh-saree-' + Date.now().toString(36),
+          id: 'jsh-item-' + Date.now().toString(36),
           name: '',
-          category: 'kanchipuram',
-          collection: 'South Indian Handloom',
+          department: 'women',
+          category: 'sarees',
+          subcategory: 'traditional',
+          weaveType: 'Kanchipuram Silk',
+          collection: 'Traditional Sarees',
           tags: ['new'],
-          badge: 'Pure Handloom',
+          badge: 'Traditional · Silk',
           badgeType: 'gold',
           priceINR: 8999,
           mrpINR: 11499,
@@ -261,14 +267,26 @@
 
         <div class="studio-grid-2">
           <div class="studio-field">
-            <label>Saree Name *</label>
+            <label>Product / Saree Name *</label>
             <input type="text" id="pe-name" value="${esc(p.name)}" required placeholder="e.g. Kanchipuram Royal Silk Saree" />
           </div>
           <div class="studio-field">
-            <label>South Indian Saree Type *</label>
-            <select id="pe-category">
-              ${SAREE_TYPES.map((t) => `<option value="${t.value}" ${p.category === t.value ? 'selected' : ''}>${t.label}</option>`).join('')}
+            <label>Section (Men / Women / Kids) *</label>
+            <select id="pe-department">
+              <option value="women" ${(p.department || 'women') === 'women' ? 'selected' : ''}>Women</option>
+              <option value="men" ${p.department === 'men' ? 'selected' : ''}>Men</option>
+              <option value="kids" ${p.department === 'kids' ? 'selected' : ''}>Kids</option>
             </select>
+          </div>
+          <div class="studio-field">
+            <label>Category / Saree Type *</label>
+            <select id="pe-subcategory">
+              ${SUBCATEGORY_OPTIONS.map((t) => `<option value="${t.value}" ${(p.subcategory || 'traditional') === t.value ? 'selected' : ''}>${t.label}</option>`).join('')}
+            </select>
+          </div>
+          <div class="studio-field">
+            <label>Weave / Style Tag</label>
+            <input type="text" id="pe-weave" value="${esc(p.weaveType || '')}" placeholder="e.g. Kanchipuram Silk, Mysore Silk, Gadwal" />
           </div>
           <div class="studio-field">
             <label>Selling Price (₹ INR) *</label>
@@ -1081,11 +1099,18 @@
       .map((s) => s.trim())
       .filter(Boolean);
 
+    const dept = document.getElementById('pe-department').value || 'women';
+    const subcat = document.getElementById('pe-subcategory').value || 'traditional';
+    const weave = document.getElementById('pe-weave').value.trim();
+
     const updated = {
       id,
       name: document.getElementById('pe-name').value.trim(),
-      category: document.getElementById('pe-category').value,
-      collection: document.getElementById('pe-collection').value.trim() || 'South Indian Handloom',
+      department: dept,
+      category: dept === 'women' ? 'sarees' : subcat,
+      subcategory: subcat,
+      weaveType: weave,
+      collection: document.getElementById('pe-collection').value.trim() || (subcat === 'party-wear' ? 'Party Wear Sarees' : subcat === 'daily-wear' ? 'Daily Wear Sarees' : 'Traditional Sarees'),
       tags: ['new'],
       badge: document.getElementById('pe-badge').value.trim(),
       badgeType: document.getElementById('pe-badgeType').value,

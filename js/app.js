@@ -8,16 +8,20 @@
   const SIZE_GUIDE = window.JOSHH_SIZE_GUIDE || { saree: [] };
   const SAREE_SLIDE_MS = 4200;
 
-  const CATEGORY_LABELS = {
-    kanchipuram: 'Kanchipuram Silk',
-    'mysore-silk': 'Mysore Crepe Silk',
-    pochampally: 'Pochampally Ikat',
-    gadwal: 'Gadwal Handloom',
-    kasavu: 'Kerala Kasavu'
+  const SUBCATEGORY_LABELS = {
+    traditional: 'Traditional Sarees',
+    'party-wear': 'Party Wear Sarees',
+    'daily-wear': 'Daily Wear Sarees',
+    shirts: 'Men’s Shirts',
+    ethnic: 'Men’s Ethnic',
+    casual: 'Everyday Essentials',
+    boys: 'Boys Wear',
+    girls: 'Girls Wear'
   };
 
   const state = {
     store: null,
+    department: 'women',
     filter: 'all',
     sort: 'featured',
     currency: localStorage.getItem('joshh_currency') || 'INR',
@@ -270,7 +274,7 @@
       dom.categoriesGrid.innerHTML = (s.worlds || [])
         .map(
           (w, idx) => `
-          <article class="category-card" data-filter-jump="${escapeHtml(w.id)}" tabindex="0" role="button" aria-label="Shop ${escapeHtml(w.title)}">
+          <article class="category-card" data-dept-jump="${escapeHtml(w.id)}" data-sub-jump="all" tabindex="0" role="button" aria-label="Explore ${escapeHtml(w.title)}">
             <button type="button" class="inline-edit-chip" data-open-studio-tab="worlds" data-world-index="${idx}" onclick="event.stopPropagation()">✎ Edit ${escapeHtml(w.title)}</button>
             <img src="${escapeHtml(w.image)}" alt="${escapeHtml(w.title)}" />
             <div class="category-card__overlay">
@@ -371,13 +375,19 @@
   }
 
   /* ------------------------------------------------------------------------
-     South Indian Saree Catalog Rendering
+     Men | Women (Sarees: Traditional, Party Wear, Daily Wear) | Kids Catalog
      ------------------------------------------------------------------------ */
-  function getFilteredProducts() {
-    let list = [...getProducts()];
+  function getProductDepartment(p) {
+    if (p.department) return p.department;
+    if (p.category === 'men' || p.category === 'kids') return p.category;
+    return 'women';
+  }
 
-    if (state.filter && state.filter !== 'all') {
-      list = list.filter((p) => p.category === state.filter);
+  function getFilteredProducts() {
+    let list = getProducts().filter((p) => getProductDepartment(p) === state.department);
+
+    if (state.department === 'women' && state.filter && state.filter !== 'all') {
+      list = list.filter((p) => (p.subcategory || p.category) === state.filter);
     }
 
     if (state.sort === 'price-asc') {
@@ -391,21 +401,56 @@
     return list;
   }
 
+  function syncDepartmentHeader() {
+    const heading = document.getElementById('collection-heading');
+    const subnav = document.getElementById('women-saree-subnav');
+    document.querySelectorAll('.dept-tab').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.dept === state.department);
+    });
+    if (subnav) {
+      subnav.style.display = state.department === 'women' ? 'flex' : 'none';
+    }
+    if (heading) {
+      if (state.department === 'women') {
+        heading.textContent = state.filter === 'all' ? 'Women’s Sarees' : (SUBCATEGORY_LABELS[state.filter] || 'Women’s Sarees');
+      } else if (state.department === 'men') {
+        heading.textContent = 'Men’s Collection';
+      } else {
+        heading.textContent = 'Kids’ Collection';
+      }
+    }
+  }
+
   function renderProducts() {
+    syncDepartmentHeader();
     const items = getFilteredProducts();
-    dom.count.textContent = `${items.length} ${items.length === 1 ? 'saree' : 'sarees'}`;
+    const unit = state.department === 'women' ? (items.length === 1 ? 'saree' : 'sarees') : (items.length === 1 ? 'item' : 'items');
+    dom.count.textContent = `${items.length} ${unit}`;
 
     if (items.length === 0) {
+      const deptTitle = state.department === 'men' ? 'Men’s Collection' : state.department === 'kids' ? 'Kids’ Collection' : 'Women’s Sarees';
+      const isLocal =
+        window.location.hostname === 'localhost' ||
+        window.location.hostname === '127.0.0.1' ||
+        window.location.protocol === 'file:';
+
+      dom.grid.style.gridTemplateColumns = '1fr';
       dom.grid.innerHTML = `
-        <div style="grid-column: 1 / -1; text-align: center; padding: 48px 20px; background: var(--white); border-radius: var(--radius-md); border: 1px dashed var(--gold-500);">
-          <h3 style="font-family: var(--font-display); color: var(--navy-900); margin-bottom: 8px;">No Sarees in This Filter Yet</h3>
-          <p style="color: var(--ink-500); margin-bottom: 18px;">Upload new South Indian sarees anytime using JOSHH Studio.</p>
-          <button type="button" class="btn btn--gold btn--sm" data-open-studio-tab="products" data-studio-new-product="1">+ Add New Saree</button>
+        <div style="text-align: center; padding: 56px 24px; background: var(--white); border-radius: var(--radius-md); border: 1px dashed var(--gold-500); max-width: 680px; margin: 0 auto;">
+          <img src="${escapeHtml(getStore().brand.logoEmblem)}" alt="JOSHH" style="height: 56px; margin: 0 auto 14px;" />
+          <span class="eyebrow">${escapeHtml(deptTitle)}</span>
+          <h3 style="font-family: var(--font-display); font-size: 1.55rem; color: var(--navy-900); margin: 10px 0 8px;">${escapeHtml(deptTitle)} Launching Soon</h3>
+          <p style="color: var(--ink-500); margin-bottom: 22px; max-width: 460px; margin-left: auto; margin-right: auto;">
+            We are crafting bold new ${escapeHtml(state.department)} styles with JOSHH® energy. Explore our live Women’s Sarees collection meanwhile!
+          </p>
+          <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+            <button type="button" class="btn btn--primary btn--sm" data-dept-jump="women" data-sub-jump="all">Explore Women’s Sarees</button>
+            ${isLocal ? `<button type="button" class="btn btn--gold btn--sm" data-open-studio-tab="products" data-studio-new-product="1">+ Upload ${escapeHtml(deptTitle)} Product</button>` : ''}
+          </div>
         </div>`;
       return;
     }
 
-    // Use a balanced 3-col / auto grid look cleanly for 5 sarees on desktop
     dom.grid.style.gridTemplateColumns = items.length <= 3 ? `repeat(${items.length}, minmax(260px, 380px))` : '';
     dom.grid.style.justifyContent = items.length <= 3 ? 'center' : '';
 
@@ -413,12 +458,13 @@
       .map((p) => {
         const isWished = state.wishlist.includes(p.id);
         const hasDiscount = Number(p.mrpINR) > Number(p.priceINR);
-        const catLabel = CATEGORY_LABELS[p.category] || p.category || 'Women’s Saree';
+        const subLabel = SUBCATEGORY_LABELS[p.subcategory] || p.collection || 'Women’s Saree';
+        const weaveTag = p.weaveType ? ` · ${p.weaveType}` : '';
         const viewCount = getSareeViews(p).length;
 
         return `
           <article class="product-card" data-id="${escapeHtml(p.id)}" style="position: relative;">
-            <button type="button" class="inline-edit-chip" data-edit-product="${escapeHtml(p.id)}">✎ Edit Saree</button>
+            <button type="button" class="inline-edit-chip" data-edit-product="${escapeHtml(p.id)}">✎ Edit Product</button>
             <div class="product-card__media" data-quick-view="${escapeHtml(p.id)}" style="cursor: pointer;">
               <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" />
               <div class="product-card__badges">
@@ -443,7 +489,7 @@
             </div>
             <div class="product-card__body">
               <div class="product-card__meta">
-                <span>${escapeHtml(catLabel)}</span>
+                <span>${escapeHtml(subLabel + weaveTag)}</span>
                 <span class="product-card__rating"><span>★</span> ${Number(p.rating || 4.9).toFixed(1)}</span>
               </div>
               <h3 class="product-card__name" data-quick-view="${escapeHtml(p.id)}">${escapeHtml(p.name)}</h3>
@@ -644,7 +690,7 @@
                 <div class="cart-item__name">${escapeHtml(p.name)}</div>
                 <button type="button" data-wish-toggle="${escapeHtml(p.id)}" aria-label="Remove favorite" style="color: var(--ink-400);">✕</button>
               </div>
-              <div class="cart-item__meta">${escapeHtml(CATEGORY_LABELS[p.category] || p.category)} · ${formatMoney(p.priceINR)}</div>
+              <div class="cart-item__meta">${escapeHtml(SUBCATEGORY_LABELS[p.subcategory] || p.collection || 'JOSHH')} · ${formatMoney(p.priceINR)}</div>
               <div style="display: flex; gap: 8px; margin-top: 10px;">
                 <button type="button" class="btn btn--primary btn--sm" data-move-to-bag="${escapeHtml(p.id)}">Add to Bag</button>
                 <button type="button" class="btn btn--outline-navy btn--sm" data-quick-view="${escapeHtml(p.id)}">360° View</button>
@@ -762,7 +808,7 @@
     const activeView = views[qv.slideIdx] || views[0];
     const guideRows = SIZE_GUIDE.saree || [];
     const hasDiscount = Number(p.mrpINR) > Number(p.priceINR);
-    const catLabel = CATEGORY_LABELS[p.category] || p.category || 'South Indian Saree';
+    const catLabel = SUBCATEGORY_LABELS[p.subcategory] || p.collection || 'Women’s Saree';
 
     dom.quickviewContent.innerHTML = `
       <div class="quickview__media">
@@ -1016,13 +1062,26 @@
         <button type="button" class="search-hit" data-quick-view="${escapeHtml(p.id)}">
           <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" />
           <div>
-            <div style="font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-600); font-weight: 700;">${escapeHtml(CATEGORY_LABELS[p.category] || p.category)}</div>
+            <div style="font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-600); font-weight: 700;">${escapeHtml(SUBCATEGORY_LABELS[p.subcategory] || p.collection || 'JOSHH')}</div>
             <div style="font-family: var(--font-editorial); font-weight: 700; color: var(--navy-900); font-size: 1rem;">${escapeHtml(p.name)}</div>
             <div style="font-size: 0.82rem; font-weight: 700; color: var(--navy-900);">${formatMoney(p.priceINR)}</div>
           </div>
         </button>`
       )
       .join('');
+  }
+
+  function activateDepartment(dept, subFilter = 'all', scrollToCatalog = false) {
+    state.department = dept || 'women';
+    state.filter = subFilter || 'all';
+    dom.filterPills.forEach((pill) => {
+      pill.classList.toggle('active', pill.dataset.filter === state.filter);
+    });
+    renderProducts();
+    if (scrollToCatalog) {
+      const target = document.getElementById('sarees');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }
 
   function activateFilter(filterName, scrollToCatalog = false) {
@@ -1075,6 +1134,10 @@
 
   dom.filterPills.forEach((pill) => {
     pill.addEventListener('click', () => activateFilter(pill.dataset.filter, false));
+  });
+
+  document.querySelectorAll('.dept-tab').forEach((btn) => {
+    btn.addEventListener('click', () => activateDepartment(btn.dataset.dept, 'all', false));
   });
 
   dom.sortSelect.addEventListener('change', (e) => {
@@ -1186,6 +1249,14 @@
       saveLocalUserState();
       renderCart();
       showToast(`Promo code <strong>${escapeHtml(code)}</strong> copied &amp; applied!`);
+      return;
+    }
+
+    const deptJump = e.target.closest('[data-dept-jump]');
+    if (deptJump && !e.target.closest('.inline-edit-chip')) {
+      if (deptJump.tagName === 'A') e.preventDefault();
+      closeAllOverlays();
+      activateDepartment(deptJump.dataset.deptJump, deptJump.dataset.subJump || 'all', true);
       return;
     }
 

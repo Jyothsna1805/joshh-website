@@ -1,5 +1,5 @@
 /* ==========================================================================
-   JOSHH® Default Women's South Indian Sarees Configuration & Guide
+   JOSHH® Default Store Configuration: Men | Women (Sarees) | Kids
    ========================================================================== */
 
 window.JOSHH_DEFAULT_STORE = {
@@ -24,7 +24,7 @@ window.JOSHH_DEFAULT_STORE = {
     text: 'Complimentary Insured Express Delivery above',
     promoIntro: 'Special Offer — 15% Off:',
     featuredPromo: 'JOSHH15',
-    categoriesLabel: 'JOSHH®  ·  WEAR YOUR ENERGY'
+    categoriesLabel: 'MEN  |  WOMEN  |  KIDS'
   },
   commerce: {
     freeShippingINR: 2999,
@@ -40,64 +40,64 @@ window.JOSHH_DEFAULT_STORE = {
     crestLabel: 'JOSHH®  ·  Wear Your Energy.',
     titleLine1: 'Passion in Every Thread.',
     titleLine2: 'Wear Your Energy.',
-    lead: 'JOSHH® is born from pure passion, fearless confidence, and the unstoppable spirit you carry into every room. More than apparel — it is pride in what you wear, crafted with heart, rich colours, and timeless elegance.',
-    primaryCta: 'Explore Sarees',
-    secondaryCta: 'Our Passion',
-    plaqueCaption: 'JOSHH® · Wear Your Energy',
+    lead: 'JOSHH® is born from pure passion, fearless confidence, and the unstoppable spirit you carry into every room. More than apparel — it is pride in what you wear across Men, Women & Kids.',
+    primaryCta: 'Explore Women’s Sarees',
+    secondaryCta: 'Men · Women · Kids',
+    plaqueCaption: 'JOSHH® · Men | Women | Kids',
     pillars: [
       { value: 'Pure Passion', label: 'Crafted with Heart' },
-      { value: 'Bold Energy', label: 'Confidence in Every Look' },
-      { value: 'Timeless Craft', label: 'Made to Stand Out' }
+      { value: '3 Worlds', label: 'Men · Women · Kids' },
+      { value: '360° View', label: 'All-Sides Saree Showcase' }
     ]
   },
   marquee: [
     'JOSHH®',
     'WEAR YOUR ENERGY',
+    'MEN · WOMEN · KIDS',
     'PASSION IN EVERY THREAD',
-    'TIMELESS CRAFT & CONFIDENCE',
-    'WOMEN’S SAREES',
+    'WOMEN’S SAREES · TRADITIONAL · PARTY WEAR · DAILY WEAR',
     'BOLD SPIRIT · EVERY OCCASION'
   ],
   worldsHeader: {
-    eyebrow: 'South Indian Heritage',
-    heading: 'Iconic Saree Traditions',
-    subtitle: 'Celebrate centuries of weaving artistry across Tamil Nadu, Karnataka, Telangana, Andhra Pradesh, and Kerala.'
+    eyebrow: 'Men · Women · Kids',
+    heading: 'Explore the Worlds of JOSHH',
+    subtitle: 'Three distinct worlds united by pure passion — discover our live Women’s Sarees collection alongside upcoming Men & Kids drops.'
   },
   worlds: [
     {
-      id: 'kanchipuram',
-      tag: 'Tamil Nadu · Pure Mulberry Silk',
-      title: 'KANCHIPURAM',
-      desc: 'Rich pure silk sarees with grand temple borders and luminous gold zari pallus.',
-      cta: 'View Kanchipuram',
+      id: 'men',
+      tag: 'World 01 · Coming Soon',
+      title: 'MEN',
+      desc: 'Modern shirts, ethnic wear, everyday essentials & bold styles crafted with JOSHH energy.',
+      cta: 'Explore Men',
+      image: 'assets/images/cat-men.jpg'
+    },
+    {
+      id: 'women',
+      tag: 'World 02 · Live Now — Sarees',
+      title: 'WOMEN',
+      desc: 'South Indian Sarees — Traditional, Party Wear & Daily Wear weaves with 360° all-sides view.',
+      cta: 'Shop Women’s Sarees',
       image: 'assets/images/sarees/kanchipuram-front.jpg'
     },
     {
-      id: 'pochampally',
-      tag: 'Telangana & Karnataka · Silk & Ikat',
-      title: 'POCHAMPALLY & MYSORE',
-      desc: 'Iconic geometric double-ikat silk and fluid pure Mysore crepe silk drapes.',
-      cta: 'View Silk & Ikat',
-      image: 'assets/images/sarees/pochampally-front.jpg'
-    },
-    {
-      id: 'gadwal',
-      tag: 'Andhra & Kerala · Handloom Classics',
-      title: 'GADWAL & KASAVU',
-      desc: 'Feather-light Gadwal zari weaves and timeless golden-bordered Kerala Kasavu.',
-      cta: 'View Handloom',
-      image: 'assets/images/sarees/gadwal-front.jpg'
+      id: 'kids',
+      tag: 'World 03 · Coming Soon',
+      title: 'KIDS',
+      desc: 'Bright, ultra-soft, comfort-first styles built for joyful energy and celebrations.',
+      cta: 'Explore Kids',
+      image: 'assets/images/cat-kids.jpg'
     }
   ],
   collectionHeader: {
-    eyebrow: 'Women’s Sarees',
-    heading: 'Sarees',
-    subtitle: 'Explore 5 authentic South Indian saree types — click any saree to watch its animated 360° complete all-sides showcase.'
+    eyebrow: 'Women · Men · Kids',
+    heading: 'Women’s Sarees',
+    subtitle: 'Browse Traditional, Party Wear, and Daily Wear South Indian Sarees — click any saree to watch its animated 360° complete all-sides showcase.'
   },
   story: {
     eyebrow: 'About JOSHH',
     heading: 'The Passion Behind JOSHH®',
-    body: "JOSHH means passion, fire, and unmistakable energy. Founded with a dream to create clothing that makes every wearer feel proud and powerful, our crowned 'J' crest unites royal confidence with authentic Indian craftsmanship — starting with our curated Women’s Sarees.",
+    body: "JOSHH means passion, fire, and unmistakable energy. Founded with a dream to create clothing that makes every wearer feel proud and powerful, our crowned 'J' crest brings together Men, Women, and Kids — beginning with our curated Traditional, Party Wear & Daily Wear Women’s Sarees.",
     atelierImage: 'assets/images/sarees/handloom-atelier.jpg',
     atelierTitle: 'The JOSHH Vision',
     atelierSubtitle: 'Passion · Craftsmanship · Unstoppable Energy',
@@ -110,26 +110,26 @@ window.JOSHH_DEFAULT_STORE = {
       },
       {
         num: '02',
-        title: 'Complete 360° Transparency',
+        title: 'Complete 360° All-Sides View',
         desc: 'Open any saree to experience a smooth animated view of all sides — front drape, pleats, border, back pallu, and weave detail.'
       },
       {
         num: '03',
-        title: 'Built to Grow with Every Style',
-        desc: 'Every colour, every mood, and every future JOSHH collection managed effortlessly with real-time updates.'
+        title: 'Men, Women & Kids Vision',
+        desc: 'Starting with Women’s Traditional, Party Wear, and Daily Wear Sarees — with Men’s and Kids’ collections ready to grow anytime.'
       }
     ]
   },
   campaign: {
     eyebrow: 'Women’s Sarees · Launch Privilege',
-    title: 'South Indian Silk & Handloom Sarees',
-    desc: 'Enjoy 15% off your Women’s Sarees order with complimentary protective saree-fold packaging and insured doorstep delivery across India.',
-    cta: 'Shop Women’s Sarees',
+    title: 'Traditional, Party Wear & Daily Wear Sarees',
+    desc: 'Enjoy 15% off your order with code JOSHH15, complimentary protective keepsake packaging, and insured doorstep delivery across India.',
+    cta: 'Shop Sarees',
     promoCode: 'JOSHH15'
   },
   promises: [
     {
-      title: 'Authentic Handloom & Silk',
+      title: 'Authentic Handloom & Quality',
       desc: 'Genuine South Indian weaves with verified zari craft, luminous drape, and attached matching blouse piece.'
     },
     {
@@ -141,22 +141,22 @@ window.JOSHH_DEFAULT_STORE = {
       desc: 'Effortless doorstep exchanges if you prefer a different weave, border style, or saree.'
     },
     {
-      title: 'Saree Keepsake Packaging',
-      desc: 'Every saree arrives neatly folded in breathable muslin wrap inside our signature keepsake box.'
+      title: 'Keepsake Packaging',
+      desc: 'Every JOSHH order arrives neatly folded in breathable wrap inside our signature keepsake box.'
     }
   ],
   newsletter: {
     eyebrow: 'The JOSHH Inner Circle',
-    heading: 'First Access to New Saree Drops',
-    subtitle: 'Join for fresh Kanchipuram, Mysore, Pochampally, Gadwal & Kasavu arrivals and private festive offers.',
-    note: 'No spam. Only fresh saree arrivals and 15% off with code JOSHH15.'
+    heading: 'First Access to Sarees, Men & Kids Drops',
+    subtitle: 'Join for new Traditional, Party Wear & Daily Wear Sarees plus early access when Men’s and Kids’ collections launch.',
+    note: 'No spam. Only fresh arrivals and 15% off with code JOSHH15.'
   },
   footer: {
-    about: 'JOSHH® Women’s Sarees — celebrating South Indian handloom & silk heritage with confidence, quality, and effortless modern elegance.',
+    about: 'JOSHH® — Wear Your Energy. Modern fashion driven by pure passion for Men, Women & Kids, featuring authentic South Indian Women’s Sarees.',
     email: 'care@joshhapparel.com',
     phone: '+91 1800-JOSHH-01',
     hours: 'Mon – Sat · 10 AM – 8 PM IST',
-    shippingNote: 'Pan-India & Global Saree Delivery',
+    shippingNote: 'Pan-India & Global Delivery',
     instagram: 'https://instagram.com',
     facebook: 'https://facebook.com',
     youtube: 'https://youtube.com',
@@ -166,10 +166,13 @@ window.JOSHH_DEFAULT_STORE = {
     {
       id: 'jsh-saree-kanchipuram',
       name: 'Kanchipuram Pure Zari Silk Saree',
-      category: 'kanchipuram',
-      collection: 'Tamil Nadu Heritage',
+      department: 'women',
+      category: 'sarees',
+      subcategory: 'traditional',
+      weaveType: 'Kanchipuram Silk',
+      collection: 'Traditional Sarees',
       tags: ['new', 'bestseller'],
-      badge: 'Pure Zari Silk',
+      badge: 'Traditional · Pure Silk',
       badgeType: 'gold',
       priceINR: 14999,
       mrpINR: 18500,
@@ -184,21 +187,24 @@ window.JOSHH_DEFAULT_STORE = {
         { label: 'Weave & Blouse Detail', caption: 'Close-up pure mulberry silk weave & zari blouse finish', image: 'assets/images/sarees/kanchipuram-detail.jpg', motion: 'motion-detail' }
       ],
       sizes: ['Free Size (5.5m + 0.8m Blouse)', 'With Fall & Pico', 'Ready-to-Wear Pre-Pleated'],
-      description: 'Handwoven in Kanchipuram using three-ply pure mulberry silk threads interlaced with luminous pure zari. Features traditional temple motifs across the body, a grand Korvai border, and a rich woven pallu.',
+      description: 'Handwoven in Kanchipuram using three-ply pure mulberry silk threads interlaced with luminous pure zari. Features traditional temple motifs, a grand Korvai border, and a rich woven pallu.',
       details: [
+        'Occasion: Weddings, Poojas & Grand Traditional Celebrations',
         'Length: 5.5 meters saree + 0.85 meter matching silk blouse piece',
         'Authentic handloom Kanchipuram Korvai zari border',
-        'Weight: Approx. 680g — rich bridal & festive fall',
         'Care: Dry clean only; store wrapped in soft cotton cloth'
       ]
     },
     {
       id: 'jsh-saree-mysore',
       name: 'Mysore Pure Crepe Silk Saree',
-      category: 'mysore-silk',
-      collection: 'Karnataka Royal Weave',
+      department: 'women',
+      category: 'sarees',
+      subcategory: 'party-wear',
+      weaveType: 'Mysore Crepe Silk',
+      collection: 'Party Wear Sarees',
       tags: ['new', 'bestseller'],
-      badge: 'Pure Crepe Silk',
+      badge: 'Party Wear · Silk',
       badgeType: 'navy',
       priceINR: 9499,
       mrpINR: 11999,
@@ -213,21 +219,24 @@ window.JOSHH_DEFAULT_STORE = {
         { label: 'Paisley Zari Close-Up', caption: 'Intricate mango-paisley zari craftsmanship detail', image: 'assets/images/sarees/mysore-detail.jpg', motion: 'motion-detail' }
       ],
       sizes: ['Free Size (5.5m + 0.8m Blouse)', 'With Fall & Pico', 'Ready-to-Wear Pre-Pleated'],
-      description: 'Renowned for its feather-soft buttery fall and subtle sheen, our authentic Mysore Crepe Silk saree drapes effortlessly all day while showcasing intricate gold paisley zari borders.',
+      description: 'Renowned for its feather-soft buttery fall and glamorous sheen, our Mysore Crepe Silk saree drapes effortlessly for receptions, cocktail evenings, and festive parties.',
       details: [
+        'Occasion: Receptions, Evening Parties & Festive Dinners',
         'Length: 5.5 meters saree + 0.8 meter running crepe silk blouse piece',
         'Signature wrinkle-resistant fluid Mysore crepe weave',
-        'Finished with fine gold zari border & hand-knotted kuchu tassels',
-        'Ideal for receptions, ceremonies, and refined evening wear'
+        'Finished with fine gold zari border & hand-knotted kuchu tassels'
       ]
     },
     {
       id: 'jsh-saree-pochampally',
       name: 'Pochampally Double-Ikat Silk Saree',
-      category: 'pochampally',
-      collection: 'Telangana GI Handloom',
+      department: 'women',
+      category: 'sarees',
+      subcategory: 'party-wear',
+      weaveType: 'Pochampally Ikat',
+      collection: 'Party Wear Sarees',
       tags: ['new'],
-      badge: 'Handloom Ikat',
+      badge: 'Party Wear · Ikat',
       badgeType: 'gold',
       priceINR: 8299,
       mrpINR: 10499,
@@ -242,21 +251,24 @@ window.JOSHH_DEFAULT_STORE = {
         { label: 'Handloom Weave Detail', caption: 'Close-up tie-and-dye double-ikat silk yarn alignment', image: 'assets/images/sarees/pochampally-detail.jpg', motion: 'motion-detail' }
       ],
       sizes: ['Free Size (5.5m + 0.8m Blouse)', 'With Fall & Pico', 'Ready-to-Wear Pre-Pleated'],
-      description: 'Crafted by master weavers of Pochampally using the celebrated resist-dyeing double-ikat method — where both warp and weft yarns are hand-dyed before weaving to form crisp geometric motifs.',
+      description: 'Stand out at every celebration with bold geometric Pochampally double-ikat patterns hand-dyed before weaving — vibrant, modern, and effortlessly lightweight.',
       details: [
+        'Occasion: Festive Gatherings, Sangeet & Contemporary Parties',
         'Length: 5.5 meters saree + 0.8 meter contrast silk blouse piece',
         'GI-recognized Telangana Pochampally double-ikat weave',
-        'Lightweight breathable pure silk with gleaming zari border',
-        'Vibrant geometric motifs suited for festive & contemporary styling'
+        'Lightweight breathable pure silk with gleaming zari border'
       ]
     },
     {
       id: 'jsh-saree-gadwal',
       name: 'Gadwal Handloom Zari Check Saree',
-      category: 'gadwal',
-      collection: 'Andhra & Telangana Kuttu',
+      department: 'women',
+      category: 'sarees',
+      subcategory: 'traditional',
+      weaveType: 'Gadwal Handloom',
+      collection: 'Traditional Sarees',
       tags: ['new', 'bestseller'],
-      badge: 'Kuttu Handloom',
+      badge: 'Traditional · Kuttu',
       badgeType: 'navy',
       priceINR: 7899,
       mrpINR: 9999,
@@ -271,41 +283,44 @@ window.JOSHH_DEFAULT_STORE = {
         { label: 'Close-Up Check Weave', caption: 'Crisp handloom multi-tone threadwork & zari sheen', image: 'assets/images/sarees/gadwal-detail.jpg', motion: 'motion-detail' }
       ],
       sizes: ['Free Size (5.5m + 0.8m Blouse)', 'With Fall & Pico', 'Ready-to-Wear Pre-Pleated'],
-      description: 'Famous for the intricate Kuttu interlocking technique that seamlessly joins a breathable featherlight body to a grand pure silk-zari border — effortless to wear for long celebrations.',
+      description: 'Famous for the intricate Kuttu interlocking technique that joins a breathable featherlight body to a grand pure silk-zari border — classic South Indian tradition made effortless to wear all day.',
       details: [
+        'Occasion: Temple Ceremonies, Festivals & Traditional Events',
         'Length: 5.5 meters saree + 0.8 meter matching blouse piece',
         'Authentic hand-interlocked Kuttu pure zari border',
-        'Ultra-light, airy drape ideal for all-day festive wear',
-        'Handwoven vibrancy with classic South Indian check artistry'
+        'Ultra-light, airy drape ideal for all-day traditional wear'
       ]
     },
     {
       id: 'jsh-saree-kasavu',
-      name: 'Kerala Kasavu Handloom Zari Saree',
-      category: 'kasavu',
-      collection: 'Kerala Handloom',
+      name: 'Kerala Kasavu Handloom Cotton Saree',
+      department: 'women',
+      category: 'sarees',
+      subcategory: 'daily-wear',
+      weaveType: 'Kerala Kasavu',
+      collection: 'Daily Wear Sarees',
       tags: ['new'],
-      badge: 'Pure Kasavu',
+      badge: 'Daily Wear · Cotton',
       badgeType: 'ivory',
       priceINR: 4499,
       mrpINR: 5699,
       rating: 4.9,
       reviews: 116,
-      fabric: '100% Unbleached Handloom Cotton-Silk with Gold Kasavu',
+      fabric: '100% Breathable Unbleached Handloom Cotton with Gold Kasavu',
       image: 'assets/images/sarees/kasavu-drape.jpg',
       views: [
-        { label: 'Front Classic Drape', caption: 'Graceful Kerala Kasavu drape with luminous gold border', image: 'assets/images/sarees/kasavu-drape.jpg', motion: 'motion-front' },
-        { label: 'Pallu Motif Artistry', caption: 'Handcrafted ceremonial elephant embroidery motif on pure cotton', image: 'assets/images/sarees/kasavu-detail.jpg', motion: 'motion-side' },
+        { label: 'Front Classic Drape', caption: 'Breathable Kerala Kasavu cotton drape with golden border', image: 'assets/images/sarees/kasavu-drape.jpg', motion: 'motion-front' },
+        { label: 'Pallu Motif Artistry', caption: 'Handcrafted ceremonial motif on pure breathable cotton', image: 'assets/images/sarees/kasavu-detail.jpg', motion: 'motion-side' },
         { label: 'Back Border & Tassels', caption: 'Sunlit golden zari pallu edge with hand-knotted kuchu', image: 'assets/images/sarees/kuchu-knots.jpg', motion: 'motion-back' },
-        { label: 'Handloom Cotton Weave', caption: 'Close-up breathable unbleached Kerala cotton & gold threadwork', image: 'assets/images/sarees/kasavu-weave.jpg', motion: 'motion-detail' }
+        { label: 'Handloom Cotton Weave', caption: 'Close-up ultra-soft unbleached Kerala handloom cotton', image: 'assets/images/sarees/kasavu-weave.jpg', motion: 'motion-detail' }
       ],
       sizes: ['Free Size (5.5m + 0.8m Blouse)', 'With Fall & Pico', 'Ready-to-Wear Pre-Pleated'],
-      description: 'Timeless serenity woven on Kerala’s traditional handlooms. Pure unbleached cotton-silk meets a radiant golden Kasavu border and artisanal motif detailing for effortless festive grace.',
+      description: 'Feather-light, breathable, and endlessly graceful for workdays, temple mornings, and daytime gatherings. Pure unbleached Kerala handloom cotton paired with a gleaming Kasavu border.',
       details: [
+        'Occasion: Everyday Elegance, Office, Temple & Daytime Wear',
         'Length: 5.5 meters saree + 0.85 meter matching blouse piece',
-        '100% breathable skin-friendly Kerala handloom cotton-silk',
-        'Gleaming traditional gold Kasavu border & artisanal pallu motif',
-        'Perfect for Onam, Vishu, temple visits, and daytime celebrations'
+        '100% skin-friendly breathable Kerala handloom cotton',
+        'Easy-to-drape airy weave that stays crisp from morning to night'
       ]
     }
   ]

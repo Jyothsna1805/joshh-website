@@ -52,9 +52,18 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
         <nav class="header__nav" aria-label="Primary navigation">
-          <a href="#top" class="nav-link">Home</a>
-          <a href="#sarees" class="nav-link" data-filter-jump="all">Sarees</a>
-          <a href="#worlds" class="nav-link">Traditions</a>
+          <a href="#sarees" class="nav-link" data-dept-jump="men">Men</a>
+          <div class="nav-dropdown">
+            <a href="#sarees" class="nav-link" data-dept-jump="women" data-sub-jump="all">Women ▾</a>
+            <div class="nav-dropdown__menu" role="menu">
+              <div class="nav-dropdown__group">Women · Sarees</div>
+              <a href="#sarees" data-dept-jump="women" data-sub-jump="all">All Sarees</a>
+              <a href="#sarees" data-dept-jump="women" data-sub-jump="traditional">Traditional Sarees</a>
+              <a href="#sarees" data-dept-jump="women" data-sub-jump="party-wear">Party Wear Sarees</a>
+              <a href="#sarees" data-dept-jump="women" data-sub-jump="daily-wear">Daily Wear Sarees</a>
+            </div>
+          </div>
+          <a href="#sarees" class="nav-link" data-dept-jump="kids">Kids</a>
           <a href="#story" class="nav-link">About JOSHH</a>
           <a href="#footer" class="nav-link">Contact</a>
         </nav>
@@ -132,35 +141,62 @@
       <div class="marquee-track" id="marquee-track"></div>
     </div>
 
-    <!-- ================= DEDICATED SAREES SECTION ================= -->
+    <!-- ================= THREE WORLDS: MEN | WOMEN | KIDS ================= -->
+    <section class="section" id="worlds" style="position: relative;">
+      <button type="button" class="inline-edit-chip" data-open-studio-tab="worlds">✎ Edit Men · Women · Kids Cards</button>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" id="worlds-eyebrow">Men · Women · Kids</span>
+          <h2 class="section-heading" id="worlds-heading">Explore the Worlds of JOSHH</h2>
+          <p class="section-subtitle" id="worlds-subtitle">
+            Three distinct worlds united by pure passion — discover our live Women’s Sarees collection alongside upcoming Men &amp; Kids drops.
+          </p>
+        </div>
+
+        <div class="categories-grid" id="categories-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= MEN | WOMEN (SAREES) | KIDS CATALOG SECTION ================= -->
     <section class="section section--ivory" id="sarees" style="position: relative;">
       <div class="container">
         <div class="section-header section-header--split reveal">
           <div>
-            <span class="eyebrow eyebrow--left" id="collection-eyebrow">Women’s Sarees</span>
-            <h2 class="section-heading" style="margin-top: 8px;" id="collection-heading">Sarees</h2>
+            <span class="eyebrow eyebrow--left" id="collection-eyebrow">Women · Men · Kids</span>
+            <h2 class="section-heading" style="margin-top: 8px;" id="collection-heading">Women’s Sarees</h2>
           </div>
           <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 12px;">
             <p class="section-subtitle" id="collection-subtitle">
-              Explore 5 authentic South Indian saree types — click any saree to watch its animated 360° complete all-sides showcase.
+              Browse Traditional, Party Wear, and Daily Wear South Indian Sarees — click any saree to watch its animated 360° complete all-sides showcase.
             </p>
-            <button type="button" class="btn btn--outline-navy btn--sm" data-open-studio-tab="products" data-studio-new-product="1">+ Add / Edit Sarees</button>
+            <button type="button" class="btn btn--outline-navy btn--sm" data-open-studio-tab="products" data-studio-new-product="1">+ Add / Edit Products</button>
           </div>
         </div>
 
-        <div class="catalog-toolbar reveal">
-          <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filter South Indian saree types">
-            <button type="button" class="filter-pill active" data-filter="all">All Sarees</button>
-            <button type="button" class="filter-pill" data-filter="kanchipuram">Kanchipuram</button>
-            <button type="button" class="filter-pill" data-filter="mysore-silk">Mysore Silk</button>
-            <button type="button" class="filter-pill" data-filter="pochampally">Pochampally Ikat</button>
-            <button type="button" class="filter-pill" data-filter="gadwal">Gadwal</button>
-            <button type="button" class="filter-pill" data-filter="kasavu">Kerala Kasavu</button>
+        <!-- Level 1: 3 Sections (MEN | WOMEN | KIDS) -->
+        <div class="reveal" style="display: flex; justify-content: center;">
+          <div class="dept-tabs" role="tablist" aria-label="Departments">
+            <button type="button" class="dept-tab" data-dept="men">Men</button>
+            <button type="button" class="dept-tab active" data-dept="women">Women · Sarees</button>
+            <button type="button" class="dept-tab" data-dept="kids">Kids</button>
+          </div>
+        </div>
+
+        <!-- Level 2: Inside Women -> Sarees (Traditional | Party Wear | Daily Wear) -->
+        <div class="catalog-toolbar reveal" id="catalog-toolbar">
+          <div class="saree-subnav-wrap" id="women-saree-subnav">
+            <span class="saree-breadcrumb-tag">Women &nbsp;›&nbsp; Sarees</span>
+            <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Saree categories">
+              <button type="button" class="filter-pill active" data-filter="all">All Sarees</button>
+              <button type="button" class="filter-pill" data-filter="traditional">Traditional Sarees</button>
+              <button type="button" class="filter-pill" data-filter="party-wear">Party Wear Sarees</button>
+              <button type="button" class="filter-pill" data-filter="daily-wear">Daily Wear Sarees</button>
+            </div>
           </div>
 
           <div class="catalog-controls">
             <span class="catalog-count" id="catalog-count">5 sarees</span>
-            <select id="sort-select" class="sort-select" aria-label="Sort sarees">
+            <select id="sort-select" class="sort-select" aria-label="Sort products">
               <option value="featured">Sort: Featured</option>
               <option value="price-asc">Price: Low to High</option>
               <option value="price-desc">Price: High to Low</option>
@@ -170,22 +206,6 @@
         </div>
 
         <div class="products-grid" id="products-grid"></div>
-      </div>
-    </section>
-
-    <!-- ================= HERITAGE WEAVES OF SOUTH INDIA ================= -->
-    <section class="section" id="worlds" style="position: relative;">
-      <button type="button" class="inline-edit-chip" data-open-studio-tab="worlds">✎ Edit Saree Tradition Cards</button>
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow" id="worlds-eyebrow">South Indian Heritage</span>
-          <h2 class="section-heading" id="worlds-heading">Iconic Saree Traditions</h2>
-          <p class="section-subtitle" id="worlds-subtitle">
-            Celebrate centuries of weaving artistry across Tamil Nadu, Karnataka, Telangana, Andhra Pradesh, and Kerala.
-          </p>
-        </div>
-
-        <div class="categories-grid" id="categories-grid"></div>
       </div>
     </section>
 
@@ -294,13 +314,14 @@
         </div>
 
         <div class="footer-col">
-          <h4>Sarees</h4>
+          <h4>Shop JOSHH</h4>
           <ul>
-            <li><a href="#sarees" data-filter-jump="kanchipuram">Kanchipuram Pure Silk</a></li>
-            <li><a href="#sarees" data-filter-jump="mysore-silk">Mysore Crepe Silk</a></li>
-            <li><a href="#sarees" data-filter-jump="pochampally">Pochampally Ikat</a></li>
-            <li><a href="#sarees" data-filter-jump="gadwal">Gadwal Handloom</a></li>
-            <li><a href="#sarees" data-filter-jump="kasavu">Kerala Kasavu</a></li>
+            <li><a href="#sarees" data-dept-jump="men">Men’s Section</a></li>
+            <li><a href="#sarees" data-dept-jump="women" data-sub-jump="all">Women — All Sarees</a></li>
+            <li><a href="#sarees" data-dept-jump="women" data-sub-jump="traditional">Traditional Sarees</a></li>
+            <li><a href="#sarees" data-dept-jump="women" data-sub-jump="party-wear">Party Wear Sarees</a></li>
+            <li><a href="#sarees" data-dept-jump="women" data-sub-jump="daily-wear">Daily Wear Sarees</a></li>
+            <li><a href="#sarees" data-dept-jump="kids">Kids’ Section</a></li>
           </ul>
         </div>
 
@@ -357,10 +378,13 @@
     <div class="drawer__body">
       <div class="mobile-nav-list">
         <a href="#top" data-close-all>Home</a>
-        <a href="#sarees" data-filter-jump="all" data-close-all>Sarees (All 5 Types)</a>
-        <a href="#worlds" data-close-all>Saree Traditions</a>
+        <a href="#sarees" data-dept-jump="men" data-close-all>Men</a>
+        <a href="#sarees" data-dept-jump="women" data-sub-jump="all" data-close-all>Women — All Sarees</a>
+        <a href="#sarees" data-dept-jump="women" data-sub-jump="traditional" data-close-all style="padding-left: 26px; font-size: 0.88rem;">↳ Traditional Sarees</a>
+        <a href="#sarees" data-dept-jump="women" data-sub-jump="party-wear" data-close-all style="padding-left: 26px; font-size: 0.88rem;">↳ Party Wear Sarees</a>
+        <a href="#sarees" data-dept-jump="women" data-sub-jump="daily-wear" data-close-all style="padding-left: 26px; font-size: 0.88rem;">↳ Daily Wear Sarees</a>
+        <a href="#sarees" data-dept-jump="kids" data-close-all>Kids</a>
         <a href="#story" data-close-all>About JOSHH</a>
-        <a href="#footer" data-close-all>Contact</a>
         <a href="#top" data-open-studio-tab="products" style="color: var(--gold-600); font-weight: 700;">✎ Manage Store</a>
       </div>
     </div>
