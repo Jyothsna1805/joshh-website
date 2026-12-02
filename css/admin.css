@@ -1,0 +1,622 @@
+/* ==========================================================================
+   JOSHH® Studio Admin & Visual Store Editor Styles
+   ========================================================================== */
+
+/* Header & Floating Admin Controls */
+.studio-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--gold-500), #B58E45);
+  color: var(--navy-950);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(198, 161, 91, 0.35);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.studio-trigger-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(198, 161, 91, 0.48);
+}
+
+.visual-edit-pill {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border-radius: var(--radius-pill);
+  background: rgba(6, 17, 34, 0.92);
+  backdrop-filter: blur(8px);
+  color: var(--ivory-50);
+  border: 1.5px solid var(--gold-500);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.visual-edit-pill button {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: var(--gold-500);
+  color: var(--navy-950);
+}
+
+.visual-edit-pill button.secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--ivory-50);
+}
+
+/* Inline Quick-Edit Buttons shown when Visual Edit Mode is ON */
+.inline-edit-chip {
+  display: none;
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--navy-950);
+  color: var(--gold-400);
+  border: 1.5px solid var(--gold-500);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-md);
+  white-space: nowrap;
+}
+
+.inline-edit-chip:hover {
+  background: var(--gold-500);
+  color: var(--navy-950);
+}
+
+body.visual-edit-active .inline-edit-chip {
+  display: inline-flex;
+}
+
+body.visual-edit-active .product-card,
+body.visual-edit-active .category-card {
+  outline: 2px dashed rgba(198, 161, 91, 0.65);
+  outline-offset: 4px;
+}
+
+/* Fullscreen Studio Admin Modal */
+.studio-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  background: rgba(6, 17, 34, 0.72);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(8px, 2vw, 24px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.studio-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.studio-shell {
+  width: min(1240px, 100%);
+  height: min(880px, 94dvh);
+  background: var(--ivory-50);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 248px 1fr;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(198, 161, 91, 0.45);
+}
+
+/* Sidebar */
+.studio-sidebar {
+  background: var(--navy-950);
+  color: var(--ivory-50);
+  display: flex;
+  flex-direction: column;
+  padding: 22px 16px;
+  border-right: 1px solid rgba(198, 161, 91, 0.28);
+}
+
+.studio-sidebar__brand {
+  text-align: center;
+  padding-bottom: 18px;
+  margin-bottom: 16px;
+  border-bottom: 1px dashed rgba(223, 192, 128, 0.3);
+}
+
+.studio-sidebar__brand img {
+  width: 138px;
+  margin: 0 auto 8px;
+}
+
+.studio-sidebar__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: rgba(198, 161, 91, 0.16);
+  color: var(--gold-400);
+}
+
+.studio-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.studio-tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(250, 248, 244, 0.78);
+  text-align: left;
+  transition: all var(--transition);
+}
+
+.studio-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+}
+
+.studio-tab-btn.active {
+  background: linear-gradient(135deg, var(--gold-500), #B58E45);
+  color: var(--navy-950);
+  font-weight: 800;
+}
+
+.studio-sidebar__footer {
+  padding-top: 14px;
+  border-top: 1px dashed rgba(223, 192, 128, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.studio-mode-pill {
+  font-size: 0.7rem;
+  padding: 8px 10px;
+  border-radius: var(--radius-xs);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--gold-400);
+  line-height: 1.4;
+}
+
+/* Main Area */
+.studio-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.studio-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 26px;
+  background: var(--white);
+  border-bottom: 1px solid var(--ivory-200);
+}
+
+.studio-topbar h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--navy-900);
+}
+
+.studio-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.studio-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 26px 40px;
+}
+
+/* Cards & Forms Inside Studio */
+.studio-card {
+  background: var(--white);
+  border: 1px solid var(--ivory-200);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.studio-card__title {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  color: var(--navy-900);
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.studio-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.studio-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.studio-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.studio-field--full {
+  grid-column: 1 / -1;
+}
+
+.studio-field label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--navy-900);
+}
+
+.studio-field input,
+.studio-field select,
+.studio-field textarea {
+  padding: 10px 12px;
+  border: 1px solid rgba(11, 30, 61, 0.22);
+  border-radius: var(--radius-xs);
+  font-size: 0.88rem;
+  color: var(--ink-900);
+  background: var(--ivory-50);
+  outline: none;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.studio-field input:focus,
+.studio-field select:focus,
+.studio-field textarea:focus {
+  border-color: var(--gold-500);
+  background: var(--white);
+}
+
+.studio-field textarea {
+  resize: vertical;
+  min-height: 76px;
+}
+
+/* Image Uploader Dropzone */
+.uploader-box {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 14px;
+  border: 1.5px dashed rgba(11, 30, 61, 0.28);
+  border-radius: var(--radius-sm);
+  background: var(--ivory-50);
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.uploader-box.dragover {
+  border-color: var(--gold-500);
+  background: var(--gold-100);
+}
+
+.uploader-box__preview {
+  width: 112px;
+  height: 112px;
+  border-radius: var(--radius-xs);
+  object-fit: cover;
+  background: var(--ivory-200);
+  border: 1px solid rgba(11, 30, 61, 0.12);
+}
+
+.uploader-box__preview--contain {
+  object-fit: contain;
+  padding: 8px;
+  background: var(--white);
+}
+
+.uploader-box__preview--dark {
+  object-fit: contain;
+  padding: 8px;
+  background: var(--navy-950);
+}
+
+.uploader-box__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.uploader-box__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.file-upload-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: var(--radius-xs);
+  background: var(--navy-900);
+  color: var(--gold-400);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.file-upload-label:hover {
+  background: var(--navy-800);
+}
+
+.file-upload-label input {
+  display: none;
+}
+
+/* Product Table Rows in Admin */
+.admin-product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-product-row {
+  display: grid;
+  grid-template-columns: 64px 1.4fr 118px 118px auto;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 14px;
+  background: var(--white);
+  border: 1px solid var(--ivory-200);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition);
+}
+
+.admin-product-row:hover {
+  border-color: var(--gold-500);
+}
+
+.admin-product-row__img {
+  width: 64px;
+  height: 82px;
+  object-fit: cover;
+  border-radius: 5px;
+  background: var(--ivory-100);
+}
+
+.admin-product-row__meta h4 {
+  font-family: var(--font-editorial);
+  font-size: 1.08rem;
+  color: var(--navy-900);
+  margin-bottom: 2px;
+}
+
+.admin-product-row__meta span {
+  font-size: 0.74rem;
+  color: var(--ink-500);
+}
+
+.inline-price-box {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.inline-price-box label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-400);
+}
+
+.inline-price-box input {
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid rgba(11, 30, 61, 0.2);
+  border-radius: 4px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.row-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.mini-btn {
+  padding: 7px 11px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: 1px solid rgba(11, 30, 61, 0.18);
+  color: var(--navy-900);
+  background: var(--ivory-50);
+  transition: all var(--transition);
+}
+
+.mini-btn:hover {
+  background: var(--navy-900);
+  color: var(--gold-400);
+  border-color: var(--navy-900);
+}
+
+.mini-btn--danger:hover {
+  background: #B91C1C;
+  color: var(--white);
+  border-color: #B91C1C;
+}
+
+/* Color Swatch Editor inside Product Form */
+.color-editor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.color-editor-row {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.color-editor-row input[type="color"] {
+  width: 44px;
+  height: 36px;
+  padding: 2px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Theme Preset Chips */
+.theme-presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.theme-preset-btn {
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--ivory-200);
+  background: var(--white);
+  text-align: left;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.theme-preset-btn:hover {
+  border-color: var(--gold-500);
+  transform: translateY(-2px);
+}
+
+.theme-preset-dots {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.theme-preset-dots span {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.theme-preset-btn strong {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--navy-900);
+}
+
+/* Order Card */
+.order-card {
+  border: 1px solid var(--ivory-200);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  margin-bottom: 12px;
+  background: var(--white);
+}
+
+.order-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px dashed var(--ivory-200);
+}
+
+/* Responsive Studio */
+@media (max-width: 860px) {
+  .studio-shell {
+    grid-template-columns: 1fr;
+    height: 96dvh;
+  }
+  .studio-sidebar {
+    flex-direction: row;
+    align-items: center;
+    padding: 12px;
+    overflow-x: auto;
+    gap: 10px;
+  }
+  .studio-sidebar__brand,
+  .studio-sidebar__footer {
+    display: none;
+  }
+  .studio-nav {
+    flex-direction: row;
+    flex-wrap: nowrap;
+  }
+  .studio-tab-btn {
+    white-space: nowrap;
+    padding: 8px 12px;
+  }
+  .admin-product-row {
+    grid-template-columns: 56px 1fr;
+  }
+  .studio-grid-2,
+  .studio-grid-3,
+  .theme-presets {
+    grid-template-columns: 1fr;
+  }
+  .uploader-box {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JOSHH® — Women’s South Indian Sarees | Wear Your Energy</title>
+  <meta name="description" content="JOSHH® Women’s Sarees — Authentic South Indian Kanchipuram Silk, Mysore Crepe Silk, Pochampally Ikat, Gadwal Handloom & Kerala Kasavu Sarees with 360° Complete-Sides View." />
+  <link rel="icon" type="image/png" id="site-favicon" href="assets/images/joshh-emblem.png" />
+
+  <!-- Editorial Luxury Fonts matching the JOSHH® serif & geometric identity -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+  <!-- ================= TOP ROYAL ANNOUNCEMENT BAR ================= -->
+  <div class="announcement-bar">
+    <div class="container announcement-bar__inner">
+      <div class="announcement-bar__msg">
+        <span><span id="ann-text">Complimentary Insured Express Delivery above</span> <strong id="announcement-threshold">₹2,999</strong></span>
+        <span>·</span>
+        <span id="ann-promo-intro">Special Offer — 15% Off:</span>
+        <button type="button" class="announcement-bar__code" id="ann-promo-btn" data-copy-promo="JOSHH15" title="Click to copy promo code">
+          <span id="ann-promo-code">JOSHH15</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
+      <div class="announcement-bar__right">
+        <span id="ann-categories">WOMEN’S SAREES &nbsp;·&nbsp; SOUTH INDIAN HANDLOOM</span>
+        <div class="currency-switch" role="group" aria-label="Currency selector">
+          <button type="button" class="active" data-currency="INR">INR ₹</button>
+          <button type="button" data-currency="USD">USD $</button>
+        </div>
+        <button type="button" class="studio-trigger-btn" id="open-studio-top" title="Upload saree images, edit prices & customize everything">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Edit Store
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STICKY FLAGSHIP HEADER ================= -->
+  <header class="site-header" id="site-header">
+    <div class="container header__inner">
+      <!-- Left Navigation / Mobile Toggle -->
+      <div>
+        <button type="button" class="icon-btn menu-toggle" id="open-mobile-nav" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <nav class="header__nav" aria-label="Primary navigation">
+          <a href="#top" class="nav-link">Home</a>
+          <a href="#sarees" class="nav-link" data-filter-jump="all">Sarees</a>
+          <a href="#worlds" class="nav-link">Traditions</a>
+          <a href="#story" class="nav-link">About JOSHH</a>
+          <a href="#footer" class="nav-link">Contact</a>
+        </nav>
+      </div>
+
+      <!-- Center Authentic JOSHH® Logo -->
+      <a href="#top" class="header__brand" aria-label="JOSHH Home">
+        <img src="assets/images/joshh-logo-compact.png" alt="JOSHH — Wear Your Energy" class="header__logo" id="header-logo-img" />
+      </a>
+
+      <!-- Right Action Icons -->
+      <div class="header__actions">
+        <button type="button" class="icon-btn" id="open-studio-header" aria-label="Manage Store" title="Manage Store (Upload Saree Photos & Edit Prices)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="open-search" aria-label="Search sarees">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="open-wishlist" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="icon-btn__badge empty" id="wishlist-count">0</span>
+        </button>
+        <button type="button" class="icon-btn" id="open-cart" aria-label="Shopping Bag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="icon-btn__badge empty" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO EDITORIAL CAMPAIGN — PASSION OF JOSHH ================= -->
+    <section class="hero" style="position: relative;">
+      <button type="button" class="inline-edit-chip" data-open-studio-tab="hero">✎ Edit Hero Photo &amp; Text</button>
+
+      <div class="hero__bg">
+        <img src="assets/images/hero-editorial.jpg" alt="JOSHH — Wear Your Energy" id="hero-bg-img" />
+        <div class="hero__scrim"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero__content">
+          <div class="hero__crest">
+            <img src="assets/images/joshh-emblem.png" alt="JOSHH Crowned J Emblem" id="hero-emblem-img" />
+            <span id="hero-crest-label">JOSHH® &nbsp;·&nbsp; Wear Your Energy.</span>
+          </div>
+
+          <h1 class="hero__title">
+            <span id="hero-title-1">Passion in Every Thread.</span><br />
+            <span class="gold-accent" id="hero-title-2">Wear Your Energy.</span>
+          </h1>
+
+          <p class="hero__lead" id="hero-lead">
+            JOSHH® is born from pure passion, fearless confidence, and the unstoppable spirit you carry into every room. More than apparel — it is pride in what you wear, crafted with heart, rich colours, and timeless elegance.
+          </p>
+
+          <div class="hero__cta">
+            <a href="#sarees" class="btn btn--gold" id="hero-cta-primary">Explore Sarees</a>
+            <a href="#story" class="btn btn--outline-light" id="hero-cta-secondary">Our Passion</a>
+          </div>
+
+          <div class="hero__pillars" id="hero-pillars"></div>
+        </div>
+      </div>
+
+      <!-- Floating Authentic Full Brand Plaque -->
+      <div class="hero__badge-card" aria-label="JOSHH Brand Crest">
+        <img src="assets/images/joshh-logo-transparent.png" alt="JOSHH — Wear Your Energy" id="hero-plaque-logo" />
+        <p id="hero-plaque-caption">JOSHH® · Wear Your Energy</p>
+      </div>
+    </section>
+
+    <!-- ================= SIGNATURE STITCHED MARQUEE ================= -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track" id="marquee-track"></div>
+    </div>
+
+    <!-- ================= DEDICATED SAREES SECTION ================= -->
+    <section class="section section--ivory" id="sarees" style="position: relative;">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="eyebrow eyebrow--left" id="collection-eyebrow">Women’s Sarees</span>
+            <h2 class="section-heading" style="margin-top: 8px;" id="collection-heading">Sarees</h2>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 12px;">
+            <p class="section-subtitle" id="collection-subtitle">
+              Explore 5 authentic South Indian saree types — click any saree to watch its animated 360° complete all-sides showcase.
+            </p>
+            <button type="button" class="btn btn--outline-navy btn--sm" data-open-studio-tab="products" data-studio-new-product="1">+ Add / Edit Sarees</button>
+          </div>
+        </div>
+
+        <div class="catalog-toolbar reveal">
+          <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filter South Indian saree types">
+            <button type="button" class="filter-pill active" data-filter="all">All Sarees</button>
+            <button type="button" class="filter-pill" data-filter="kanchipuram">Kanchipuram</button>
+            <button type="button" class="filter-pill" data-filter="mysore-silk">Mysore Silk</button>
+            <button type="button" class="filter-pill" data-filter="pochampally">Pochampally Ikat</button>
+            <button type="button" class="filter-pill" data-filter="gadwal">Gadwal</button>
+            <button type="button" class="filter-pill" data-filter="kasavu">Kerala Kasavu</button>
+          </div>
+
+          <div class="catalog-controls">
+            <span class="catalog-count" id="catalog-count">5 sarees</span>
+            <select id="sort-select" class="sort-select" aria-label="Sort sarees">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="products-grid" id="products-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= HERITAGE WEAVES OF SOUTH INDIA ================= -->
+    <section class="section" id="worlds" style="position: relative;">
+      <button type="button" class="inline-edit-chip" data-open-studio-tab="worlds">✎ Edit Saree Tradition Cards</button>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" id="worlds-eyebrow">South Indian Heritage</span>
+          <h2 class="section-heading" id="worlds-heading">Iconic Saree Traditions</h2>
+          <p class="section-subtitle" id="worlds-subtitle">
+            Celebrate centuries of weaving artistry across Tamil Nadu, Karnataka, Telangana, Andhra Pradesh, and Kerala.
+          </p>
+        </div>
+
+        <div class="categories-grid" id="categories-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= BRAND IDENTITY & HANDLOOM STORY ================= -->
+    <section class="section section--white" id="story" style="position: relative;">
+      <button type="button" class="inline-edit-chip" data-open-studio-tab="brand">✎ Edit Brand Story &amp; Logo</button>
+      <div class="container">
+        <div class="story-grid">
+          <div class="story-visual reveal">
+            <div class="logo-showcase-plaque">
+              <img src="assets/images/joshh-logo-transparent.png" alt="Official JOSHH Logo" id="story-logo-img" />
+            </div>
+            <div class="story-atelier-card">
+              <img src="assets/images/sarees/handloom-atelier.jpg" alt="South Indian Handloom Saree Weaving" id="story-atelier-img" />
+              <div class="story-atelier-card__caption">
+                <strong id="story-atelier-title">South Indian Handloom Craft</strong>
+                <span id="story-atelier-sub">Pure Zari · Handwoven Borders · Authentic Silk</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-content reveal">
+            <span class="eyebrow eyebrow--left" id="story-eyebrow">The Spirit of JOSHH</span>
+            <h2 class="section-heading" id="story-heading">Timeless Grace, Worn with Energy</h2>
+            <p id="story-body"></p>
+            <div class="story-pillars" id="story-pillars"></div>
+            <div>
+              <a href="#sarees" class="btn btn--primary" id="story-cta">Browse Sarees</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WOMEN'S SAREES CAMPAIGN BANNER (NO SPECIFIC COLOUR DOTS) ================= -->
+    <section class="campaign-banner" style="position: relative;">
+      <button type="button" class="inline-edit-chip" data-open-studio-tab="hero">✎ Edit Campaign Banner</button>
+      <div class="container campaign-banner__inner">
+        <div class="reveal">
+          <span class="eyebrow eyebrow--left eyebrow--light" id="campaign-eyebrow">Women’s Sarees · Launch Privilege</span>
+          <h2 class="campaign-banner__title" id="campaign-title">South Indian Silk &amp; Handloom Sarees</h2>
+          <p class="campaign-banner__desc" id="campaign-desc"></p>
+          <div class="campaign-banner__actions">
+            <a href="#sarees" class="btn btn--gold" id="campaign-cta">Shop Women’s Sarees</a>
+            <button type="button" class="promo-pill" id="campaign-promo-btn" data-copy-promo="JOSHH15">
+              <span id="campaign-promo-label">CODE: JOSHH15</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="campaign-palette-card reveal" style="text-align: center;">
+          <img src="assets/images/joshh-logo-light.png" alt="JOSHH Light Crest" class="campaign-palette-card__logo" id="campaign-logo-img" style="margin-bottom: 16px;" />
+          <p style="font-family: var(--font-display); font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-400); padding-top: 14px; border-top: 1px dashed rgba(223, 192, 128, 0.35);">
+            Women’s Sarees · Authentic South Indian Weaves
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STORE GUARANTEES ================= -->
+    <section class="section" style="position: relative;">
+      <button type="button" class="inline-edit-chip" data-open-studio-tab="settings">✎ Edit Store Guarantees</button>
+      <div class="container">
+        <div class="promises-grid" id="promises-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= VIP INNER CIRCLE NEWSLETTER ================= -->
+    <section class="section section--ivory" style="padding-top: 20px;">
+      <div class="container">
+        <div class="newsletter-box reveal">
+          <span class="eyebrow" id="news-eyebrow">The JOSHH Inner Circle</span>
+          <h2 class="section-heading" style="margin-top: 12px;" id="news-heading">First Access to New Saree Drops</h2>
+          <p class="section-subtitle" style="margin: 10px auto 0;" id="news-subtitle"></p>
+
+          <form class="newsletter-form" id="newsletter-form">
+            <input type="email" id="newsletter-email" placeholder="Enter your email address..." required aria-label="Email address" />
+            <button type="submit" class="btn btn--primary">Join Now</button>
+          </form>
+          <p class="newsletter-note" id="newsletter-status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FLAGSHIP MIDNIGHT NAVY FOOTER ================= -->
+  <footer class="site-footer" id="footer" style="position: relative;">
+    <button type="button" class="inline-edit-chip" data-open-studio-tab="settings">✎ Edit Contact &amp; Footer</button>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/images/joshh-logo-light.png" alt="JOSHH® — Wear Your Energy" class="footer-brand__logo" id="footer-logo-img" />
+          <p id="footer-about"></p>
+          <div class="social-links" aria-label="Social Media">
+            <a href="#top" class="social-link" id="footer-ig" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#top" class="social-link" id="footer-fb" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#top" class="social-link" id="footer-yt" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Sarees</h4>
+          <ul>
+            <li><a href="#sarees" data-filter-jump="kanchipuram">Kanchipuram Pure Silk</a></li>
+            <li><a href="#sarees" data-filter-jump="mysore-silk">Mysore Crepe Silk</a></li>
+            <li><a href="#sarees" data-filter-jump="pochampally">Pochampally Ikat</a></li>
+            <li><a href="#sarees" data-filter-jump="gadwal">Gadwal Handloom</a></li>
+            <li><a href="#sarees" data-filter-jump="kasavu">Kerala Kasavu</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>The Brand</h4>
+          <ul>
+            <li><a href="#story">Our Heritage Story</a></li>
+            <li><a href="#worlds">South Indian Weaves</a></li>
+            <li><a href="#sarees" id="footer-size-guide">Saree Length &amp; Drape Guide</a></li>
+            <li><a href="#top" data-open-studio-tab="products">JOSHH Store Manager</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Concierge</h4>
+          <ul>
+            <li id="footer-email">care@joshhapparel.com</li>
+            <li id="footer-phone">+91 1800-JOSHH-01</li>
+            <li id="footer-hours">Mon – Sat · 10 AM – 8 PM IST</li>
+            <li id="footer-shipping">Pan-India &amp; Global Saree Delivery</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span id="footer-copyright">© 2026 JOSHH® Apparel. All Rights Reserved. Wear Your Energy.</span>
+        <div class="payment-pills">
+          <span>UPI</span>
+          <span>VISA</span>
+          <span>MASTERCARD</span>
+          <span>RUPAY</span>
+          <span>COD</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= FLOATING QUICK STUDIO BAR ================= -->
+  <div class="visual-edit-pill" id="visual-edit-pill">
+    <span>JOSHH Studio</span>
+    <button type="button" id="toggle-visual-edit" class="secondary">Inline Edit: OFF</button>
+    <button type="button" data-open-studio-tab="products">Manage Store</button>
+  </div>
+
+  <!-- ================= BACKDROP ================= -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- ================= MOBILE NAVIGATION DRAWER ================= -->
+  <aside class="drawer drawer--left" id="mobile-nav-drawer" aria-label="Mobile menu">
+    <div class="drawer__header">
+      <img src="assets/images/joshh-logo-compact.png" alt="JOSHH" style="height: 40px;" id="mobile-logo-img" />
+      <button type="button" class="close-btn" data-close-all aria-label="Close menu">✕</button>
+    </div>
+    <div class="drawer__body">
+      <div class="mobile-nav-list">
+        <a href="#top" data-close-all>Home</a>
+        <a href="#sarees" data-filter-jump="all" data-close-all>Sarees (All 5 Types)</a>
+        <a href="#worlds" data-close-all>Saree Traditions</a>
+        <a href="#story" data-close-all>About JOSHH</a>
+        <a href="#footer" data-close-all>Contact</a>
+        <a href="#top" data-open-studio-tab="products" style="color: var(--gold-600); font-weight: 700;">✎ Manage Store</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= SEARCH OVERLAY ================= -->
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-label="Search JOSHH Sarees">
+    <div class="container">
+      <div class="search-input-wrap">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="search-input" placeholder="Search Kanchipuram, Mysore silk, Pochampally, Gadwal, Kasavu..." autocomplete="off" />
+        <button type="button" class="close-btn" data-close-all aria-label="Close search">✕</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <!-- ================= SHOPPING BAG DRAWER ================= -->
+  <aside class="drawer" id="cart-drawer" aria-label="Shopping Bag">
+    <div class="drawer__header">
+      <h3 class="drawer__title">Your JOSHH Bag</h3>
+      <button type="button" class="close-btn" data-close-all aria-label="Close bag">✕</button>
+    </div>
+
+    <div class="shipping-meter" id="shipping-meter">
+      <div id="shipping-meter-text">Add ₹2,999 more for complimentary insured express shipping</div>
+      <div class="shipping-meter__bar">
+        <div class="shipping-meter__fill" id="shipping-meter-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <div class="drawer__body" id="cart-items-container"></div>
+
+    <div class="drawer__footer" id="cart-footer">
+      <div class="promo-row">
+        <input type="text" id="promo-input" placeholder="Promo code (try JOSHH15)" aria-label="Promo code" />
+        <button type="button" class="btn btn--outline-navy btn--sm" id="apply-promo">Apply</button>
+      </div>
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">₹0</span>
+      </div>
+      <div class="summary-row" id="cart-discount-row" style="display: none; color: #166534; font-weight: 600;">
+        <span>Discount (<span id="applied-code-label"></span>)</span>
+        <span id="cart-discount">-₹0</span>
+      </div>
+      <div class="summary-row">
+        <span>Shipping</span>
+        <span id="cart-shipping">Complimentary</span>
+      </div>
+      <div class="summary-row summary-row--total">
+        <span>Total</span>
+        <span id="cart-total">₹0</span>
+      </div>
+      <button type="button" class="btn btn--gold btn--full" id="proceed-checkout">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ================= WISHLIST DRAWER ================= -->
+  <aside class="drawer" id="wishlist-drawer" aria-label="Wishlist">
+    <div class="drawer__header">
+      <h3 class="drawer__title">Saved Sarees</h3>
+      <button type="button" class="close-btn" data-close-all aria-label="Close wishlist">✕</button>
+    </div>
+    <div class="drawer__body" id="wishlist-items-container"></div>
+  </aside>
+
+  <!-- ================= SAREE 360° COMPLETE-SIDES MODAL ================= -->
+  <div class="modal" id="quickview-modal" role="dialog" aria-modal="true" aria-label="Saree 360 degree showcase">
+    <div class="modal__dialog" style="width: min(1020px, 100%);">
+      <button type="button" class="close-btn modal__close" data-close-all aria-label="Close modal">✕</button>
+      <div class="quickview-grid" id="quickview-content"></div>
+    </div>
+  </div>
+
+  <!-- ================= CHECKOUT MODAL ================= -->
+  <div class="modal" id="checkout-modal" role="dialog" aria-modal="true" aria-label="Checkout">
+    <div class="modal__dialog modal__dialog--sm">
+      <button type="button" class="close-btn modal__close" data-close-all aria-label="Close checkout">✕</button>
+      <div class="checkout-body" id="checkout-body"></div>
+    </div>
+  </div>
+
+  <!-- ================= JOSHH STUDIO FULL ADMIN MODAL ================= -->
+  <div class="studio-modal" id="studio-modal" role="dialog" aria-modal="true" aria-label="JOSHH Store Manager">
+    <div class="studio-shell">
+      <aside class="studio-sidebar">
+        <div class="studio-sidebar__brand">
+          <img src="assets/images/joshh-logo-light.png" alt="JOSHH Studio" id="studio-sidebar-logo" />
+          <span class="studio-sidebar__badge">✦ Saree Studio CMS</span>
+        </div>
+
+        <nav class="studio-nav" id="studio-nav">
+          <button type="button" class="studio-tab-btn active" data-studio-tab="products">🥻 Sarees &amp; Prices</button>
+          <button type="button" class="studio-tab-btn" data-studio-tab="hero">✨ Hero &amp; Banners</button>
+          <button type="button" class="studio-tab-btn" data-studio-tab="worlds">🌺 Heritage Weaves</button>
+          <button type="button" class="studio-tab-btn" data-studio-tab="brand">👑 Logo, Colors &amp; Story</button>
+          <button type="button" class="studio-tab-btn" data-studio-tab="settings">🏷️ Promos, Shipping &amp; Info</button>
+          <button type="button" class="studio-tab-btn" data-studio-tab="orders">📦 Orders &amp; Backup</button>
+        </nav>
+
+        <div class="studio-sidebar__footer">
+          <div class="studio-mode-pill" id="studio-mode-pill">Connecting storage...</div>
+          <button type="button" class="btn btn--outline-light btn--sm btn--full" id="close-studio-sidebar">View Live Site</button>
+        </div>
+      </aside>
+
+      <div class="studio-main">
+        <header class="studio-topbar">
+          <h2 id="studio-panel-title">Sarees &amp; Prices</h2>
+          <div class="studio-topbar__actions">
+            <button type="button" class="btn btn--primary btn--sm" id="studio-publish-live" title="Push your saved changes live to the public website">🚀 Publish Live</button>
+            <button type="button" class="btn btn--gold btn--sm" id="studio-save-all">Save All Changes</button>
+            <button type="button" class="close-btn" id="close-studio-top" aria-label="Close Studio">✕</button>
+          </div>
+        </header>
+        <div class="studio-body" id="studio-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOAST NOTIFICATION ================= -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

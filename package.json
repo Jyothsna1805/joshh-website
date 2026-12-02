@@ -1,0 +1,12 @@
+{
+  "name": "joshh-clothing-store",
+  "version": "1.0.0",
+  "description": "JOSHH® Clothing & Women's Sarees Flagship Storefront with Studio CMS",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
