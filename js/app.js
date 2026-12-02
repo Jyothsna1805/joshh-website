@@ -276,7 +276,7 @@
           (w, idx) => `
           <article class="category-card" data-dept-jump="${escapeHtml(w.id)}" data-sub-jump="all" tabindex="0" role="button" aria-label="Explore ${escapeHtml(w.title)}">
             <button type="button" class="inline-edit-chip" data-open-studio-tab="worlds" data-world-index="${idx}" onclick="event.stopPropagation()">✎ Edit ${escapeHtml(w.title)}</button>
-            <img src="${escapeHtml(w.image)}" alt="${escapeHtml(w.title)}" />
+            <img src="${escapeHtml(w.image)}" alt="${escapeHtml(w.title)}" loading="lazy" decoding="async" />
             <div class="category-card__overlay">
               <span class="category-card__tag">${escapeHtml(w.tag)}</span>
               <h3 class="category-card__title">${escapeHtml(w.title)}</h3>
@@ -473,7 +473,7 @@
           <article class="product-card" data-id="${escapeHtml(p.id)}" style="position: relative;">
             <button type="button" class="inline-edit-chip" data-edit-product="${escapeHtml(p.id)}">✎ Edit Product</button>
             <div class="product-card__media" data-quick-view="${escapeHtml(p.id)}" style="cursor: pointer;">
-              <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" />
+              <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async" />
               <div class="product-card__badges">
                 ${p.badge ? `<span class="badge badge--${escapeHtml(p.badgeType || 'gold')}">${escapeHtml(p.badge)}</span>` : ''}
               </div>
@@ -1433,9 +1433,18 @@
     closeAllOverlays
   };
 
+  // Instant 0ms First-Paint from embedded defaults so cards & images start loading immediately!
+  const initialDefault = window.JOSHHStore.getData();
+  const initialSig = JSON.stringify(initialDefault);
+  state.store = initialDefault;
+  renderFullStorefront();
+
+  // Sync live data/store.json (or local CMS server) silently in background — only re-render if changed
   window.JOSHHStore.load().then((loaded) => {
     state.store = loaded;
-    renderFullStorefront();
+    if (JSON.stringify(loaded) !== initialSig) {
+      renderFullStorefront();
+    }
     document.dispatchEvent(new CustomEvent('joshh:store-ready', { detail: loaded }));
   });
 })();

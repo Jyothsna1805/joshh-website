@@ -142,30 +142,35 @@
   }
 
   async function load() {
-    if (window.location.protocol.startsWith('http')) {
-      try {
-        const res = await fetch('/api/store', { cache: 'no-store' });
-        if (res.ok) {
-          const json = await res.json();
-          serverAvailable = true;
-          currentData = mergeWithDefaults(json);
-          await idbSet(STORE_KEY, currentData);
-          return currentData;
-        }
-      } catch {
-        serverAvailable = false;
-      }
+    const isLocalServer =
+      window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
 
-      // On deployed static hosts (e.g. GitHub Pages), load published data/store.json directly!
-      try {
-        const staticRes = await fetch('data/store.json?v=' + Date.now(), { cache: 'no-store' });
-        if (staticRes.ok) {
-          const json = await staticRes.json();
-          currentData = mergeWithDefaults(json);
-          return currentData;
+    if (window.location.protocol.startsWith('http')) {
+      if (isLocalServer) {
+        try {
+          const res = await fetch('/api/store', { cache: 'no-store' });
+          if (res.ok) {
+            const json = await res.json();
+            serverAvailable = true;
+            currentData = mergeWithDefaults(json);
+            await idbSet(STORE_KEY, currentData);
+            return currentData;
+          }
+        } catch {
+          serverAvailable = false;
         }
-      } catch {
-        // fallback to IndexedDB / defaults below
+      } else {
+        // On GitHub Pages / deployed static hosting: skip /api/store 404 round-trip!
+        try {
+          const staticRes = await fetch('data/store.json?v=' + Math.floor(Date.now() / 60000));
+          if (staticRes.ok) {
+            const json = await staticRes.json();
+            currentData = mergeWithDefaults(json);
+            return currentData;
+          }
+        } catch {
+          // fallback below
+        }
       }
     }
 
