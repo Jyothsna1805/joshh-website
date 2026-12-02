@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=3" />
-  <link rel="stylesheet" href="css/admin.css?v=3" />
+  <link rel="stylesheet" href="css/styles.css?v=6" />
+  <link rel="stylesheet" href="css/admin.css?v=6" />
 </head>
 <body>
 
@@ -100,7 +100,10 @@
       <button type="button" class="inline-edit-chip" data-open-studio-tab="hero">✎ Edit Hero Photo &amp; Text</button>
 
       <div class="hero__bg">
-        <img src="assets/images/hero-editorial.jpg" alt="JOSHH — Wear Your Energy" id="hero-bg-img" />
+        <picture>
+          <source media="(max-width: 720px)" srcset="assets/images/hero-mobile.jpg" />
+          <img src="assets/images/hero-editorial.jpg" alt="JOSHH — Wear Your Energy" id="hero-bg-img" />
+        </picture>
         <div class="hero__scrim"></div>
       </div>
 
@@ -177,7 +180,7 @@
         <div class="reveal" style="display: flex; justify-content: center;">
           <div class="dept-tabs" role="tablist" aria-label="Departments">
             <button type="button" class="dept-tab" data-dept="men">Men</button>
-            <button type="button" class="dept-tab active" data-dept="women">Women · Sarees</button>
+            <button type="button" class="dept-tab active" data-dept="women">Women</button>
             <button type="button" class="dept-tab" data-dept="kids">Kids</button>
           </div>
         </div>
@@ -509,9 +512,9 @@
   <!-- ================= TOAST NOTIFICATION ================= -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js?v=3"></script>
-  <script src="js/store.js?v=3"></script>
-  <script src="js/app.js?v=3"></script>
-  <script src="js/admin.js?v=3"></script>
+  <script src="js/data.js?v=6"></script>
+  <script src="js/store.js?v=6"></script>
+  <script src="js/app.js?v=6"></script>
+  <script src="js/admin.js?v=6"></script>
 </body>
 </html>

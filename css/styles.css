@@ -120,7 +120,11 @@ ul {
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 clamp(18px, 4vw, 48px);
+  padding: 0 clamp(14px, 4vw, 48px);
+}
+
+main, section, header, footer, article, .container > *, .story-grid > *, .campaign-banner__inner > *, .quickview-grid > * {
+  min-width: 0;
 }
 
 .sr-only {
@@ -2694,15 +2698,17 @@ ul {
   .hero__bg {
     position: relative;
     width: 100%;
-    height: clamp(290px, 52vh, 410px);
+    height: clamp(320px, 52vh, 430px);
     inset: auto;
     overflow: hidden;
   }
+  .hero__bg picture,
   .hero__bg img {
     width: 100%;
     height: 100%;
+    display: block;
     object-fit: cover;
-    object-position: 78% 16%;
+    object-position: center 14%;
     transform: none;
   }
   .hero:hover .hero__bg img {
@@ -2764,21 +2770,35 @@ ul {
     line-height: 1.35;
   }
 
-  /* Compact Header & Department Tabs on Mobile */
+  /* Compact Flex Header & Department Tabs on Mobile (Zero Overflow down to 320px!) */
   .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     gap: 8px;
+  }
+  .header__brand {
+    flex: 0 1 auto;
+  }
+  .header__logo {
+    height: 42px;
   }
   .header__actions {
     gap: 2px;
+    flex-shrink: 0;
   }
   .icon-btn {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
+  }
+  .icon-btn svg {
+    width: 18px;
+    height: 18px;
   }
   .dept-tabs {
     width: 100%;
     display: grid;
-    grid-template-columns: 1fr 1.4fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     padding: 4px;
     gap: 4px;
   }

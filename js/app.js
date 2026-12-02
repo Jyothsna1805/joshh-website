@@ -876,7 +876,7 @@
         <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
           ${p.badge ? `<span class="badge badge--${escapeHtml(p.badgeType || 'gold')}">${escapeHtml(p.badge)}</span>` : ''}
           <span style="font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-600); font-weight: 700;">
-            ${escapeHtml(catLabel)} · ${escapeHtml(p.collection || 'Women’s Saree')}
+            ${escapeHtml(catLabel)}${p.weaveType ? ' · ' + escapeHtml(p.weaveType) : ''}
           </span>
         </div>
 
