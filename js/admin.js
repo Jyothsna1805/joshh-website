@@ -103,6 +103,32 @@
     document.body.classList.remove('no-scroll');
   }
 
+  function videoUploaderHtml({ id, label, value, hint = 'MP4, WEBM, or MOV (keep under 25 MB for fast phone loading)' }) {
+    const hasVal = Boolean(value && String(value).trim());
+    return `
+      <div class="studio-field">
+        <label>${esc(label)}</label>
+        <div class="uploader-box" data-dropzone="${esc(id)}" data-accept-video="1">
+          <div style="width: 112px; height: 112px; border-radius: 8px; overflow: hidden; background: #061122; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(11,30,61,0.16);">
+            <video id="prev-${esc(id)}" src="${esc(value || '')}" muted playsinline controls style="width: 100%; height: 100%; object-fit: cover; display: ${hasVal ? 'block' : 'none'};"></video>
+            <span id="empty-${esc(id)}" style="color: var(--gold-400); font-size: 0.72rem; text-align: center; padding: 8px; display: ${hasVal ? 'none' : 'block'};">🎬<br/>No Video</span>
+          </div>
+          <div class="uploader-box__controls">
+            <div class="uploader-box__btns">
+              <label class="file-upload-label">
+                🎬 Upload Video
+                <input type="file" accept="video/mp4,video/webm,video/quicktime,video/*" data-upload-target="${esc(id)}" data-upload-kind="video" />
+              </label>
+              <button type="button" class="mini-btn mini-btn--danger" data-clear-video="${esc(id)}" style="display: ${hasVal ? 'inline-flex' : 'none'};" id="clear-${esc(id)}">Remove Video</button>
+              <span style="font-size: 0.7rem; color: var(--ink-400);">${esc(hint)}</span>
+            </div>
+            <input type="text" value="${esc(value || '')}" data-img-url="${esc(id)}" placeholder="Uploaded video path (or paste .mp4 URL)..." />
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   function uploaderHtml({ id, label, value, previewClass = '', hint = 'Drag & drop or upload JPG/PNG/WEBP' }) {
     return `
       <div class="studio-field">
@@ -239,6 +265,17 @@
         <input type="hidden" id="pe-id" value="${esc(p.id)}" />
 
         <div class="studio-card__title" style="margin-bottom: 10px;">
+          <span>🎬 Product / Saree Showcase Video (Optional)</span>
+        </div>
+        <div style="margin-bottom: 20px;">
+          ${videoUploaderHtml({
+            id: 'pe-video',
+            label: 'Saree / Outfit Video (MP4, WEBM, MOV — plays automatically when opened!)',
+            value: p.video || ''
+          })}
+        </div>
+
+        <div class="studio-card__title" style="margin-bottom: 10px;">
           <span>360° Complete-Sides Saree Photos (Animated when opened)</span>
         </div>
         <p style="font-size: 0.8rem; color: var(--ink-500); margin-bottom: 14px;">
@@ -354,6 +391,9 @@
       <div class="studio-card">
         <div class="studio-card__title"><span>Hero Campaign Banner</span></div>
         ${uploaderHtml({ id: 'hero-image', label: 'Hero Background Photo (16:9 recommended)', value: h.image })}
+        <div style="margin-top: 14px;">
+          ${videoUploaderHtml({ id: 'hero-video', label: 'Hero Background Video (Optional MP4/WEBM — loops behind Hero headline)', value: h.video || '' })}
+        </div>
         <div class="studio-grid-2" style="margin-top: 14px;">
           <div class="studio-field">
             <label>Crest Badge Text</label>
@@ -743,12 +783,31 @@
 
   function applyImageValue(targetId, url) {
     const prev = document.getElementById('prev-' + targetId);
+    const emptyEl = document.getElementById('empty-' + targetId);
+    const clearBtn = document.getElementById('clear-' + targetId);
     const urlInput = body.querySelector(`[data-img-url="${targetId}"]`);
-    if (prev) prev.src = url;
     if (urlInput) urlInput.value = url;
+
+    if (prev && prev.tagName === 'VIDEO') {
+      if (url) {
+        prev.src = url;
+        prev.style.display = 'block';
+        prev.load();
+      } else {
+        prev.pause();
+        prev.removeAttribute('src');
+        prev.style.display = 'none';
+      }
+      if (emptyEl) emptyEl.style.display = url ? 'none' : 'block';
+      if (clearBtn) clearBtn.style.display = url ? 'inline-flex' : 'none';
+    } else if (prev) {
+      prev.src = url;
+    }
 
     if (targetId === 'hero-image') {
       draft.hero.image = url;
+    } else if (targetId === 'hero-video') {
+      draft.hero.video = url;
     } else if (targetId.startsWith('world-img-')) {
       const idx = Number(targetId.replace('world-img-', ''));
       if (draft.worlds[idx]) draft.worlds[idx].image = url;
@@ -762,16 +821,17 @@
 
   async function handleFileUpload(file, targetId) {
     try {
-      window.JOSHHApp.showToast('Uploading photo...');
-      const res = await window.JOSHHStore.uploadImage(file);
+      const isVid = file.type.startsWith('video/') || /\.(mp4|webm|mov|m4v|ogg)$/i.test(file.name);
+      window.JOSHHApp.showToast(isVid ? `Uploading video (${(file.size / (1024 * 1024)).toFixed(1)} MB)...` : 'Uploading photo...');
+      const res = await window.JOSHHStore.uploadMedia(file);
       applyImageValue(targetId, res.url);
-      if (!targetId.startsWith('pe-view-')) {
-        await persistDraft(res.mode === 'server' ? `Photo saved to ${res.url}` : 'Photo uploaded!');
+      if (!targetId.startsWith('pe-view-') && targetId !== 'pe-video') {
+        await persistDraft(res.mode === 'server' ? `${isVid ? 'Video' : 'Photo'} saved to ${res.url}` : `${isVid ? 'Video' : 'Photo'} uploaded!`);
       } else {
-        window.JOSHHApp.showToast(`Side photo uploaded (${res.filename}) — click Save Saree Changes!`);
+        window.JOSHHApp.showToast(`${isVid ? 'Video' : 'Side photo'} uploaded (${res.filename}) — click Save Saree Changes!`);
       }
     } catch (err) {
-      window.JOSHHApp.showToast(err.message || 'Image upload failed');
+      window.JOSHHApp.showToast(err.message || 'Upload failed');
     }
   }
 
@@ -878,6 +938,18 @@
     if (e.target.id === 'back-to-products' || e.target.id === 'cancel-product-edit') {
       editingProductId = null;
       renderProductsList();
+      return;
+    }
+
+    const clearVid = e.target.closest('[data-clear-video]');
+    if (clearVid) {
+      const tid = clearVid.dataset.clearVideo;
+      applyImageValue(tid, '');
+      if (tid === 'hero-video') {
+        await persistDraft('Hero video removed');
+      } else {
+        window.JOSHHApp.showToast('Video removed — click Save Saree Changes to apply');
+      }
       return;
     }
 
@@ -1102,6 +1174,7 @@
     const dept = document.getElementById('pe-department').value || 'women';
     const subcat = document.getElementById('pe-subcategory').value || 'traditional';
     const weave = document.getElementById('pe-weave').value.trim();
+    const videoUrl = body.querySelector('[data-img-url="pe-video"]')?.value.trim() || '';
 
     const updated = {
       id,
@@ -1120,6 +1193,7 @@
       reviews: Math.max(0, Number(document.getElementById('pe-reviews').value || 0)),
       fabric: document.getElementById('pe-fabric').value.trim(),
       image: views[0].image,
+      video: videoUrl,
       views,
       sizes: sizes.length ? sizes : ['Free Size (5.5m + 0.8m Blouse)'],
       description: document.getElementById('pe-description').value.trim(),

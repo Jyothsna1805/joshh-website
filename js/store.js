@@ -231,6 +231,47 @@
     return { url: optimized, mode: 'local', filename: file.name };
   }
 
+  async function uploadVideo(file) {
+    if (!file || (!file.type.startsWith('video/') && !/\.(mp4|webm|mov|m4v|ogg)$/i.test(file.name))) {
+      throw new Error('Please choose a valid video file (MP4, WEBM, or MOV).');
+    }
+    if (file.size > 90 * 1024 * 1024) {
+      throw new Error('Video is over 90 MB. Please keep videos under 25–90 MB for fast loading.');
+    }
+
+    if (serverAvailable || window.location.protocol.startsWith('http')) {
+      try {
+        const res = await fetch('/api/upload-media', {
+          method: 'POST',
+          headers: {
+            'Content-Type': file.type || 'video/mp4',
+            'X-Filename': encodeURIComponent(file.name || 'saree-video.mp4')
+          },
+          body: file
+        });
+        const json = await res.json();
+        if (res.ok && json.ok) {
+          serverAvailable = true;
+          return { url: json.url, mode: 'server', filename: json.filename, size: json.size, kind: 'video' };
+        }
+        throw new Error(json.error || 'Video upload failed');
+      } catch (err) {
+        if (serverAvailable) throw err;
+        serverAvailable = false;
+      }
+    }
+
+    const dataUrl = await fileToDataUrl(file);
+    return { url: dataUrl, mode: 'local', filename: file.name, size: file.size, kind: 'video' };
+  }
+
+  async function uploadMedia(file) {
+    if (file && (file.type.startsWith('video/') || /\.(mp4|webm|mov|m4v|ogg)$/i.test(file.name))) {
+      return uploadVideo(file);
+    }
+    return uploadImage(file);
+  }
+
   async function getOrders() {
     if (serverAvailable || window.location.protocol.startsWith('http')) {
       try {
@@ -301,6 +342,8 @@
     load,
     save,
     uploadImage,
+    uploadVideo,
+    uploadMedia,
     getOrders,
     createOrder,
     updateOrderStatus,

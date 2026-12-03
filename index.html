@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=8" />
-  <link rel="stylesheet" href="css/admin.css?v=8" />
+  <link rel="stylesheet" href="css/styles.css?v=9" />
+  <link rel="stylesheet" href="css/admin.css?v=9" />
 </head>
 <body>
 
@@ -104,11 +104,12 @@
     <section class="hero" style="position: relative;">
       <button type="button" class="inline-edit-chip" data-open-studio-tab="hero">✎ Edit Hero Photo &amp; Text</button>
 
-      <div class="hero__bg">
+      <div class="hero__bg" id="hero-bg-wrap">
         <picture>
           <source media="(max-width: 720px)" srcset="assets/images/hero-mobile.jpg" />
           <img src="assets/images/hero-editorial.jpg" alt="JOSHH — Wear Your Energy" id="hero-bg-img" fetchpriority="high" decoding="async" />
         </picture>
+        <video class="hero__video" id="hero-bg-video" autoplay muted loop playsinline style="display: none;"></video>
         <div class="hero__scrim"></div>
       </div>
 
@@ -513,9 +514,9 @@
   <!-- ================= TOAST NOTIFICATION ================= -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js?v=8"></script>
-  <script src="js/store.js?v=8"></script>
-  <script src="js/app.js?v=8"></script>
-  <script src="js/admin.js?v=8"></script>
+  <script src="js/data.js?v=9"></script>
+  <script src="js/store.js?v=9"></script>
+  <script src="js/app.js?v=9"></script>
+  <script src="js/admin.js?v=9"></script>
 </body>
 </html>

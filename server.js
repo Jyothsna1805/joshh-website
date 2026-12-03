@@ -43,7 +43,12 @@ const MIME_TYPES = {
   '.gif': 'image/gif',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
-  '.woff2': 'font/woff2'
+  '.woff2': 'font/woff2',
+  '.mp4': 'video/mp4',
+  '.m4v': 'video/mp4',
+  '.webm': 'video/webm',
+  '.mov': 'video/quicktime',
+  '.ogg': 'video/ogg'
 };
 
 function sendJson(res, statusCode, payload) {
@@ -122,6 +127,70 @@ const server = http.createServer(async (req, res) => {
     } catch (err) {
       return sendJson(res, 400, { error: err.message });
     }
+  }
+
+  // Raw binary streaming upload for videos (MP4/WEBM/MOV) & large images up to 90MB
+  if (pathname === '/api/upload-media' && req.method === 'POST') {
+    const MAX_VIDEO_BYTES = 90 * 1024 * 1024;
+    const origName = decodeURIComponent(req.headers['x-filename'] || 'video.mp4');
+    const contentType = String(req.headers['content-type'] || '').toLowerCase();
+    let ext = path.extname(origName).toLowerCase().replace(/^\./, '');
+
+    const allowedExt = new Set(['mp4', 'webm', 'mov', 'm4v', 'ogg', 'jpg', 'jpeg', 'png', 'webp', 'gif', 'svg']);
+    if (!allowedExt.has(ext)) {
+      if (contentType.includes('mp4')) ext = 'mp4';
+      else if (contentType.includes('webm')) ext = 'webm';
+      else if (contentType.includes('quicktime')) ext = 'mov';
+      else if (contentType.includes('png')) ext = 'png';
+      else if (contentType.includes('webp')) ext = 'webp';
+      else if (contentType.includes('jpeg') || contentType.includes('jpg')) ext = 'jpg';
+      else return sendJson(res, 400, { error: 'Unsupported media format. Please upload MP4, WEBM, MOV, JPG, PNG, or WEBP.' });
+    }
+    if (ext === 'jpeg') ext = 'jpg';
+
+    const base = sanitizeFilename(path.parse(origName).name);
+    const uniqueName = `${base}-${Date.now()}.${ext}`;
+    const targetPath = path.join(UPLOAD_DIR, uniqueName);
+    const writeStream = fs.createWriteStream(targetPath);
+
+    let total = 0;
+    let aborted = false;
+
+    req.on('data', (chunk) => {
+      if (aborted) return;
+      total += chunk.length;
+      if (total > MAX_VIDEO_BYTES) {
+        aborted = true;
+        writeStream.destroy();
+        fs.unlink(targetPath, () => {});
+        sendJson(res, 413, { error: 'File is larger than 90 MB. Please trim or compress the video first.' });
+        req.destroy();
+        return;
+      }
+      writeStream.write(chunk);
+    });
+
+    req.on('end', () => {
+      if (aborted) return;
+      writeStream.end(() => {
+        const isVideo = ['mp4', 'webm', 'mov', 'm4v', 'ogg'].includes(ext);
+        sendJson(res, 200, {
+          ok: true,
+          url: `assets/uploads/${uniqueName}`,
+          filename: uniqueName,
+          kind: isVideo ? 'video' : 'image',
+          size: total
+        });
+      });
+    });
+
+    req.on('error', (err) => {
+      aborted = true;
+      writeStream.destroy();
+      fs.unlink(targetPath, () => {});
+      sendJson(res, 400, { error: err.message });
+    });
+    return;
   }
 
   if (pathname === '/api/upload' && req.method === 'POST') {
@@ -242,8 +311,32 @@ const server = http.createServer(async (req, res) => {
     }
     const ext = path.extname(fullPath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+    const isVideo = ['.mp4', '.m4v', '.webm', '.mov', '.ogg'].includes(ext);
+
+    // Support HTTP Byte-Range requests so videos seek & play cleanly on iPhone Safari and Chrome!
+    if (isVideo && req.headers.range) {
+      const fileSize = stats.size;
+      const parts = req.headers.range.replace(/bytes=/, '').split('-');
+      const start = parseInt(parts[0], 10);
+      const end = parts[1] ? parseInt(parts[1], 10) : Math.min(start + 2 * 1024 * 1024 - 1, fileSize - 1);
+      if (isNaN(start) || start >= fileSize || end >= fileSize || start > end) {
+        res.writeHead(416, { 'Content-Range': `bytes */${fileSize}` });
+        return res.end();
+      }
+      res.writeHead(206, {
+        'Content-Range': `bytes ${start}-${end}/${fileSize}`,
+        'Accept-Ranges': 'bytes',
+        'Content-Length': end - start + 1,
+        'Content-Type': contentType,
+        'Cache-Control': 'public, max-age=3600'
+      });
+      return fs.createReadStream(fullPath, { start, end }).pipe(res);
+    }
+
     res.writeHead(200, {
       'Content-Type': contentType,
+      'Content-Length': stats.size,
+      'Accept-Ranges': 'bytes',
       'Cache-Control': ext === '.html' || ext === '.js' || ext === '.css' ? 'no-cache' : 'public, max-age=3600'
     });
     fs.createReadStream(fullPath).pipe(res);

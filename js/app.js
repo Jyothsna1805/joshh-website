@@ -134,29 +134,57 @@
     return getProducts().find((p) => p.id === id);
   }
 
-  // Ensure every saree always has 4 animated sides (even if only 1 photo was uploaded)
+  function isVideoUrl(url) {
+    if (!url) return false;
+    return /^data:video\//i.test(url) || /\.(mp4|webm|mov|m4v|ogg)(\?.*)?$/i.test(url);
+  }
+
+  // Ensure every saree always has animated sides — and prepend uploaded Video first if present!
   function getSareeViews(product) {
+    let photoViews;
     if (Array.isArray(product.views) && product.views.length >= 2) {
-      return product.views.map((v, idx) => ({
+      photoViews = product.views.map((v, idx) => ({
         label: v.label || ['Front Full Drape', 'Side Pleats & Border', 'Back & Grand Pallu', 'Weave & Blouse Detail'][idx % 4],
         caption: v.caption || 'Complete handloom saree showcase',
         image: v.image || product.image,
+        isVideo: isVideoUrl(v.image),
         motion: v.motion || ['motion-front', 'motion-side', 'motion-back', 'motion-detail'][idx % 4]
       }));
+    } else {
+      const baseImg = product.image;
+      photoViews = [
+        { label: 'Front Full Drape', caption: 'Full-length front silhouette & drape fall', image: baseImg, isVideo: isVideoUrl(baseImg), motion: 'motion-front' },
+        { label: 'Side Pleats & Border', caption: 'Pleats fall & woven zari border sweep', image: baseImg, isVideo: isVideoUrl(baseImg), motion: 'motion-side' },
+        { label: 'Back & Grand Pallu', caption: 'Flowing pallu & back drape presentation', image: baseImg, isVideo: isVideoUrl(baseImg), motion: 'motion-back' },
+        { label: 'Weave & Detail', caption: 'Close-up handloom texture & threadwork', image: baseImg, isVideo: isVideoUrl(baseImg), motion: 'motion-detail' }
+      ];
     }
-    const baseImg = product.image;
-    return [
-      { label: 'Front Full Drape', caption: 'Full-length front silhouette & drape fall', image: baseImg, motion: 'motion-front' },
-      { label: 'Side Pleats & Border', caption: 'Pleats fall & woven zari border sweep', image: baseImg, motion: 'motion-side' },
-      { label: 'Back & Grand Pallu', caption: 'Flowing pallu & back drape presentation', image: baseImg, motion: 'motion-back' },
-      { label: 'Weave & Detail', caption: 'Close-up handloom texture & threadwork', image: baseImg, motion: 'motion-detail' }
-    ];
+
+    if (product.video && String(product.video).trim()) {
+      return [
+        {
+          label: 'Saree Video',
+          caption: 'Real motion showcase — drape, zari shine & fall',
+          image: product.video.trim(),
+          poster: product.image,
+          isVideo: true,
+          motion: ''
+        },
+        ...photoViews
+      ];
+    }
+    return photoViews;
   }
 
   function stopSareeAnimation() {
     if (sareeTimer) {
+      clearTimeout(sareeTimer);
       clearInterval(sareeTimer);
       sareeTimer = null;
+    }
+    const viewer = document.getElementById('saree-viewer');
+    if (viewer) {
+      viewer.querySelectorAll('video').forEach((v) => v.pause());
     }
   }
 
@@ -232,8 +260,24 @@
     const annPromoBtn = document.getElementById('ann-promo-btn');
     if (annPromoBtn) annPromoBtn.dataset.copyPromo = s.announcement.featuredPromo || 'JOSHH15';
 
-    // Hero
+    // Hero (supports optional uploaded background video!)
     setSrc('hero-bg-img', s.hero.image);
+    const heroVid = document.getElementById('hero-bg-video');
+    if (heroVid) {
+      if (s.hero.video && String(s.hero.video).trim()) {
+        if (heroVid.getAttribute('src') !== s.hero.video) {
+          heroVid.src = s.hero.video;
+          heroVid.poster = s.hero.image || '';
+          heroVid.load();
+        }
+        heroVid.style.display = 'block';
+        heroVid.play().catch(() => {});
+      } else {
+        heroVid.pause();
+        heroVid.removeAttribute('src');
+        heroVid.style.display = 'none';
+      }
+    }
     setText('hero-crest-label', s.hero.crestLabel);
     setText('hero-title-1', s.hero.titleLine1);
     setText('hero-title-2', s.hero.titleLine2);
@@ -468,6 +512,7 @@
         const subLabel = SUBCATEGORY_LABELS[p.subcategory] || p.collection || 'Women’s Saree';
         const weaveTag = p.weaveType ? ` · ${p.weaveType}` : '';
         const viewCount = getSareeViews(p).length;
+        const hasVideo = Boolean(p.video && String(p.video).trim());
 
         return `
           <article class="product-card" data-id="${escapeHtml(p.id)}" style="position: relative;">
@@ -477,7 +522,7 @@
               <div class="product-card__badges">
                 ${p.badge ? `<span class="badge badge--${escapeHtml(p.badgeType || 'gold')}">${escapeHtml(p.badge)}</span>` : ''}
               </div>
-              <span class="card-360-tag">↻ 360° · ${viewCount} Sides</span>
+              <span class="card-360-tag">${hasVideo ? '▶ Video · 360°' : `↻ 360° · ${viewCount} Sides`}</span>
               <button
                 type="button"
                 class="product-card__wish ${isWished ? 'active' : ''}"
@@ -715,13 +760,19 @@
   function startSareeTourTimer() {
     stopSareeAnimation();
     if (!state.activeQuickView || !state.activeQuickView.playing) return;
-    sareeTimer = setInterval(() => {
+    const p = getProductById(state.activeQuickView.id);
+    const views = p ? getSareeViews(p) : [];
+    const cur = views[state.activeQuickView.slideIdx];
+    // Give videos extra time (or let user watch without cutting off mid-clip)
+    const delay = cur && cur.isVideo ? 12000 : SAREE_SLIDE_MS;
+    sareeTimer = setTimeout(() => {
       if (!state.activeQuickView || !dom.quickviewModal.classList.contains('open')) {
         stopSareeAnimation();
         return;
       }
       stepSareeSlide(1);
-    }, SAREE_SLIDE_MS);
+      startSareeTourTimer();
+    }, delay);
   }
 
   function stepSareeSlide(delta) {
@@ -754,18 +805,32 @@
     const slides = viewer.querySelectorAll('.saree-slide');
     slides.forEach((s, i) => {
       s.classList.remove('active', 'exit-left');
-      if (i === prevIdx && prevIdx !== nextIdx) s.classList.add('exit-left');
+      const vid = s.querySelector('video');
+      if (i === prevIdx && prevIdx !== nextIdx) {
+        s.classList.add('exit-left');
+        if (vid) vid.pause();
+      }
       if (i === nextIdx) {
-        // Restart CSS keyframe pan animation cleanly on activation
         const img = s.querySelector('img');
         if (img) {
           img.style.animation = 'none';
           void img.offsetWidth;
           img.style.animation = '';
         }
+        if (vid) {
+          vid.currentTime = 0;
+          vid.play().catch(() => {});
+        }
         s.classList.add('active');
+      } else if (vid) {
+        vid.pause();
       }
     });
+
+    const muteBtn = document.getElementById('saree-mute-toggle');
+    if (muteBtn) {
+      muteBtn.style.display = views[nextIdx]?.isVideo ? 'inline-flex' : 'none';
+    }
 
     const thumbs = viewer.querySelectorAll('.saree-thumb');
     thumbs.forEach((t, i) => {
@@ -826,16 +891,25 @@
                 <span class="saree-360-icon"></span>
                 <span id="saree-step-badge">360° Complete View · ${qv.slideIdx + 1}/${views.length}</span>
               </div>
-              <button type="button" class="saree-play-btn" id="saree-play-toggle">
-                ${qv.playing ? '❚❚ Pause Tour' : '▶ Play 360°'}
-              </button>
+              <div style="display: flex; gap: 6px; align-items: center;">
+                <button type="button" class="saree-play-btn" id="saree-mute-toggle" style="display: ${activeView.isVideo ? 'inline-flex' : 'none'};">
+                  🔇 Unmute
+                </button>
+                <button type="button" class="saree-play-btn" id="saree-play-toggle">
+                  ${qv.playing ? '❚❚ Pause Tour' : '▶ Play 360°'}
+                </button>
+              </div>
             </div>
 
             ${views
               .map(
                 (v, i) => `
                 <div class="saree-slide ${i === qv.slideIdx ? 'active' : ''}">
-                  <img src="${escapeHtml(v.image)}" alt="${escapeHtml(p.name)} — ${escapeHtml(v.label)}" class="${escapeHtml(v.motion)}" />
+                  ${
+                    v.isVideo
+                      ? `<video src="${escapeHtml(v.image)}" poster="${escapeHtml(v.poster || p.image)}" ${i === qv.slideIdx ? 'autoplay' : ''} muted loop playsinline preload="metadata"></video>`
+                      : `<img src="${escapeHtml(v.image)}" alt="${escapeHtml(p.name)} — ${escapeHtml(v.label)}" class="${escapeHtml(v.motion)}" />`
+                  }
                 </div>`
               )
               .join('')}
@@ -858,7 +932,11 @@
                 .map(
                   (v, i) => `
                   <button type="button" class="saree-thumb ${i === qv.slideIdx ? 'active' : ''}" data-saree-slide="${i}">
-                    <img src="${escapeHtml(v.image)}" alt="${escapeHtml(v.label)}" />
+                    ${
+                      v.isVideo
+                        ? `<div class="saree-thumb__video-tile">▶</div>`
+                        : `<img src="${escapeHtml(v.image)}" alt="${escapeHtml(v.label)}" />`
+                    }
                     <span class="saree-thumb__label">${escapeHtml(v.label)}</span>
                     <span class="saree-thumb__progress"><span class="saree-thumb__fill"></span></span>
                   </button>`
@@ -1324,6 +1402,15 @@
     }
 
     // 360° Saree Viewer interactive controls
+    if (e.target.id === 'saree-mute-toggle') {
+      const activeVid = document.querySelector('#saree-viewer .saree-slide.active video');
+      if (activeVid) {
+        activeVid.muted = !activeVid.muted;
+        e.target.textContent = activeVid.muted ? '🔇 Unmute' : '🔊 Mute';
+      }
+      return;
+    }
+
     if (e.target.id === 'saree-play-toggle' && state.activeQuickView) {
       state.activeQuickView.playing = !state.activeQuickView.playing;
       const viewer = document.getElementById('saree-viewer');

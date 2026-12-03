@@ -637,6 +637,15 @@ main, section, header, footer, article, .container > *, .story-grid > *, .campai
   transform: scale(1.05);
 }
 
+.hero__bg video.hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
 .hero__scrim {
   position: absolute;
   inset: 0;
@@ -2078,12 +2087,18 @@ main, section, header, footer, article, .container > *, .story-grid > *, .campai
   transform: scale(0.96) rotateY(-18deg);
 }
 
-.saree-slide img {
+.saree-slide img,
+.saree-slide video {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center top;
   will-change: transform;
+}
+
+.saree-slide video {
+  object-position: center center;
+  background: #061122;
 }
 
 /* Gentle cinematic drape showcase motion per angle while playing */
@@ -2254,8 +2269,19 @@ main, section, header, footer, article, .container > *, .story-grid > *, .campai
 
 .saree-thumbs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
   gap: 8px;
+}
+
+.saree-thumb__video-tile {
+  width: 100%;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
+  color: var(--gold-400);
+  font-size: 1.25rem;
 }
 
 .saree-thumb {
@@ -2714,7 +2740,16 @@ main, section, header, footer, article, .container > *, .story-grid > *, .campai
   .hero:hover .hero__bg img {
     transform: none;
   }
-  .hero__scrim {
+  .hero__bg video.hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.hero__scrim {
     background: linear-gradient(180deg, rgba(6, 17, 34, 0.12) 0%, rgba(6, 17, 34, 0.08) 55%, rgba(6, 17, 34, 0.96) 100%);
   }
   .hero__content {
